@@ -4,11 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siksha Sangam — SSC &amp; Defence CBT Mock Test Platform</title>
-  <link rel="stylesheet" href="css/theme.css" />
   <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #0F172A;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --brand: #2563EB;
+      --brand-dark: #1D4ED8;
+      --brand-soft: #EFF6FF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
     html, body {
       max-width: 100%;
       overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px;
     }
 
     .ico {
@@ -28,6 +59,66 @@
       width: 15px;
       height: 15px;
     }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-color: #CBD5E1;
+    }
+
+    .btn-dark {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+
+    .badge-dark { background: #0F172A; color: #FFFFFF; }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; border-color: #BFDBFE; }
+    .badge-green { background: #DCFCE7; color: #166534; border-color: #BBF7D0; }
+    .badge-amber { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
 
     .topbar {
       position: sticky;
@@ -53,7 +144,6 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text-primary);
-      min-width: 0;
     }
 
     .brand-logo {
@@ -63,21 +153,15 @@
       flex-shrink: 0;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
     .brand-name {
+      display: block;
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.02em;
       line-height: 1.1;
-      white-space: nowrap;
     }
 
     .brand-sub {
+      display: block;
       font-size: 10px;
       font-weight: 800;
       color: var(--brand);
@@ -89,7 +173,6 @@
     .menu-btn {
       width: 44px;
       height: 44px;
-      flex-shrink: 0;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -118,11 +201,10 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
-      align-items: stretch;
     }
 
     @media (min-width: 960px) {
-      .hero-dark { padding: 40px 0; }
+      .hero-dark { padding: 38px 0; }
       .hero-grid { grid-template-columns: 1.35fr 0.85fr; gap: 32px; }
     }
 
@@ -133,7 +215,6 @@
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: #93C5FD;
       background: rgba(37, 99, 235, 0.24);
       border: 1px solid rgba(147, 197, 253, 0.35);
@@ -152,12 +233,11 @@
       font-size: 24px;
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: -0.025em;
       margin-bottom: 10px;
     }
 
     @media (min-width: 768px) {
-      .hero-dark h1 { font-size: 36px; }
+      .hero-dark h1 { font-size: 35px; }
     }
 
     .hero-dark h1 span { color: #60A5FA; }
@@ -166,26 +246,12 @@
       font-size: 14px;
       color: #CBD5E1;
       margin-bottom: 18px;
-      line-height: 1.55;
     }
 
     .hero-cta-row {
       display: flex;
-      flex-direction: column;
       gap: 10px;
-    }
-
-    @media (min-width: 480px) {
-      .hero-cta-row { flex-direction: row; flex-wrap: wrap; }
-      .hero-cta-row .btn { width: auto; padding: 12px 18px; }
-    }
-
-    .hero-cta-row .btn { width: 100%; min-height: 44px; }
-
-    .btn-ghost-light {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.25);
+      flex-wrap: wrap;
     }
 
     .hero-card {
@@ -194,7 +260,6 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 12px;
     }
 
@@ -210,17 +275,8 @@
       padding: 10px 12px;
     }
 
-    .kpi-cell strong {
-      display: block;
-      font-size: 17px;
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-
-    .kpi-cell span {
-      font-size: 11px;
-      color: #94A3B8;
-    }
+    .kpi-cell strong { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF; }
+    .kpi-cell span { font-size: 11px; color: #94A3B8; }
 
     .section-block { padding: 22px 0 8px; }
 
@@ -233,17 +289,8 @@
       flex-wrap: wrap;
     }
 
-    .section-head h2 {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .section-head h2 { font-size: 18px; font-weight: 800; }
+    .section-head span { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
     .exam-strip {
       display: grid;
@@ -263,7 +310,6 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      min-height: 62px;
     }
 
     .exam-box:hover, .exam-box.active {
@@ -290,15 +336,11 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: none;
     }
-
-    .filter-tabs::-webkit-scrollbar { display: none; }
 
     .f-tab {
       white-space: nowrap;
       padding: 8px 12px;
-      min-height: 36px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
@@ -307,7 +349,6 @@
       color: var(--text-secondary);
       border: 1px solid var(--border-strong);
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .f-tab.active {
@@ -316,14 +357,8 @@
       border-color: var(--bg-dark);
     }
 
-    .search-box {
-      position: relative;
-      width: 100%;
-    }
-
-    @media (min-width: 768px) {
-      .search-box { width: 300px; }
-    }
+    .search-box { position: relative; width: 100%; }
+    @media (min-width: 768px) { .search-box { width: 300px; } }
 
     .search-input {
       width: 100%;
@@ -335,10 +370,6 @@
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
       outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--brand);
     }
 
     .search-svg {
@@ -355,12 +386,13 @@
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
       padding-bottom: 28px;
+      align-items: start;
     }
 
-    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
-    @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .mock-card {
       background: var(--bg-surface);
@@ -370,8 +402,8 @@
     }
 
     .thumb-16x9 {
-      aspect-ratio: 16 / 9;
       width: 100%;
+      height: 170px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -411,25 +443,9 @@
       padding: 4px 7px;
     }
 
-    .mock-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .mock-title {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 4px;
-    }
-
-    .mock-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
+    .mock-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .mock-title { font-size: 15px; font-weight: 800; line-height: 1.35; margin-bottom: 4px; }
+    .mock-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
 
     .mock-specs {
       display: grid;
@@ -443,26 +459,40 @@
 
     .spec-box span { display: block; font-size: 10px; color: var(--text-muted); }
     .spec-box strong { font-size: 12px; font-weight: 800; }
+    .mock-actions .btn { width: 100%; }
 
-    .mock-actions { margin-top: auto; display: flex; gap: 8px; }
-    .mock-actions .btn { flex: 1; min-height: 42px; }
+    /* Live CBT Solver Box */
+    .cbt-runner {
+      display: none;
+      background: var(--bg-surface);
+      border: 2px solid var(--brand);
+      padding: 18px;
+      margin-bottom: 28px;
+    }
+    .cbt-runner.active { display: block; }
 
-    .plans-section {
-      padding: 6px 0 32px;
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-top: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      font-weight: 700;
     }
 
-    .plans-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .plans-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-    }
+    /* Pass Pro Plans */
+    .plans-section { padding: 6px 0 32px; }
+    .plans-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 
     .plan-card {
       background: var(--bg-surface);
@@ -472,41 +502,16 @@
       flex-direction: column;
       gap: 10px;
     }
-
-    .plan-card.featured {
-      border: 2px solid var(--brand);
-    }
-
-    .plan-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .plan-logo {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-    }
-
-    .plan-price {
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .plan-price small {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
+    .plan-card.featured { border: 2px solid var(--brand); }
+    .plan-head { display: flex; align-items: center; justify-content: space-between; }
+    .plan-logo { width: 28px; height: 28px; object-fit: contain; }
+    .plan-price { font-size: 25px; font-weight: 800; }
+    .plan-price small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
     .plan-features {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       font-size: 13px;
       color: var(--text-secondary);
       border-top: 1px solid var(--border);
@@ -514,6 +519,7 @@
       margin-bottom: auto;
     }
 
+    /* Hidden Secret Uploader (5580 in Name + Email + Password) */
     .creator-card {
       display: none;
       background: var(--bg-surface);
@@ -521,30 +527,15 @@
       padding: 18px;
       margin-bottom: 32px;
     }
+    .creator-card.unlocked { display: block; }
 
-    .creator-card.unlocked {
-      display: block;
-    }
-
-    .creator-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
+    .creator-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
     @media (min-width: 768px) {
       .creator-grid-2 { grid-template-columns: repeat(2, 1fr); }
       .creator-grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .field-lbl {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
+    .field-lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .field-ctrl {
       width: 100%;
       height: 40px;
@@ -554,26 +545,22 @@
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
-      outline: none;
     }
-
     .field-ta {
       width: 100%;
-      min-height: 135px;
+      min-height: 130px;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 13px;
-      line-height: 1.5;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
-      outline: none;
     }
 
     .thumb-preview-box {
-      aspect-ratio: 16 / 9;
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
+      height: 160px;
       border: 1px solid var(--border-strong);
       background: var(--bg-page);
       display: flex;
@@ -583,14 +570,9 @@
       font-size: 12px;
       color: var(--text-muted);
     }
+    .thumb-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .thumb-preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    /* Drawer & Modal */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -604,7 +586,7 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: 310px;
+      width: 300px;
       max-width: 88vw;
       height: 100%;
       background: var(--bg-surface);
@@ -614,19 +596,12 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      overflow-y: auto;
       transform: translateX(100%);
       transition: transform 0.2s ease;
     }
     .drawer.open { transform: translateX(0); }
 
-    .drawer-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      padding: 12px;
-      font-size: 13px;
-    }
-
+    .drawer-box { background: var(--bg-page); border: 1px solid var(--border); padding: 12px; font-size: 13px; }
     .drawer-nav {
       display: flex;
       align-items: center;
@@ -637,7 +612,6 @@
       color: var(--text-primary);
       font-weight: 700;
       font-size: 13px;
-      background: var(--bg-surface);
     }
 
     .modal-bg {
@@ -656,17 +630,11 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       padding: 18px;
     }
 
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--border-strong);
-      margin-bottom: 14px;
-    }
-
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-strong); margin-bottom: 14px; }
     .auth-tab-btn {
       padding: 9px;
       font-family: inherit;
@@ -677,11 +645,7 @@
       color: var(--text-secondary);
       cursor: pointer;
     }
-
-    .auth-tab-btn.active {
-      background: var(--bg-dark);
-      color: #FFFFFF;
-    }
+    .auth-tab-btn.active { background: var(--bg-dark); color: #FFFFFF; }
 
     .bottom-bar {
       position: fixed;
@@ -731,7 +695,7 @@
     <div class="container topbar-inner">
       <a href="index.html" class="brand">
         <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="brand-logo" />
-        <div class="brand-text">
+        <div>
           <span class="brand-name">Siksha Sangam</span>
           <span class="brand-sub">SSC &amp; Defence CBT Portal</span>
         </div>
@@ -820,6 +784,25 @@
 
     <div class="cards-grid" id="cardsGrid"></div>
 
+    <!-- Built-In Instant CBT Solver (Works 100% even if test.html isn't used) -->
+    <section class="cbt-runner" id="cbtRunner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <div>
+          <span class="badge badge-blue" id="cbtCatBadge">CBT TEST</span>
+          <h3 id="cbtTitle" style="font-size:18px; font-weight:800; margin-top:4px;">Mock Test</h3>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-outline" id="toggleLangBtn" style="padding:6px 10px; font-size:12px;">EN / HI</button>
+          <span class="badge badge-dark" id="cbtTimer" style="font-size:13px; padding:6px 10px;">15:00</span>
+          <button class="btn btn-outline" id="closeCbtBtn" style="padding:6px 10px; font-size:12px;">Exit</button>
+        </div>
+      </div>
+
+      <div id="cbtQuestionBody" style="margin-top:14px;"></div>
+      <div id="cbtResultBody" style="display:none; margin-top:14px;"></div>
+    </section>
+
+    <!-- Pass Pro Pricing Section -->
     <section class="plans-section" id="plans-section">
       <div class="section-head">
         <h2>Siksha Sangam Pass Pro Pricing</h2>
@@ -839,7 +822,7 @@
             <li>✓ Bilingual English &amp; Hindi Toggle</li>
             <li>✓ Instant Score &amp; Solutions</li>
           </ul>
-          <button class="btn btn-outline plan-buy-btn" style="width:100%; min-height:44px;">Select Monthly</button>
+          <button class="btn btn-outline plan-buy-btn" style="width:100%;">Select Monthly</button>
         </div>
 
         <div class="plan-card featured">
@@ -854,7 +837,7 @@
             <li>✓ SSC CGL, CHSL, MTS, GD, CPO &amp; Agniveer</li>
             <li>✓ Priority Access to All New Tests</li>
           </ul>
-          <button class="btn btn-primary plan-buy-btn" style="width:100%; min-height:44px;">Unlock Annual Pass</button>
+          <button class="btn btn-primary plan-buy-btn" style="width:100%;">Unlock Annual Pass</button>
         </div>
 
         <div class="plan-card">
@@ -869,12 +852,12 @@
             <li>✓ Multi-Exam Complete Test Access</li>
             <li>✓ Best Long-Term Value</li>
           </ul>
-          <button class="btn btn-outline plan-buy-btn" style="width:100%; min-height:44px;">Select 2-Year Pass</button>
+          <button class="btn btn-outline plan-buy-btn" style="width:100%;">Select 2-Year Pass</button>
         </div>
       </div>
     </section>
 
-    <!-- Mock Test Upload Section (Visible only after entering 5580 in Name, Email, and Password) -->
+    <!-- Hidden Secret Uploader (Visible only when 5580 is entered in Name + Email + Password) -->
     <section class="creator-card" id="upload-mock-builder">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
@@ -963,7 +946,7 @@
 ]</textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:fit-content; min-height:44px; padding:0 20px;">
+        <button type="submit" class="btn btn-primary" style="width:fit-content; padding:11px 20px;">
           + Upload &amp; Publish Mock Test
         </button>
       </form>
@@ -1028,8 +1011,7 @@
       <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Streak: <strong>1 Day</strong> • Pass Pro: <strong>Inactive</strong></div>
     </div>
 
-    <button class="btn btn-primary" id="openAuthModalBtn" style="width:100%; min-height:42px;">Login / Sign Up</button>
-
+    <button class="btn btn-primary" id="openAuthModalBtn" style="width:100%;">Login / Sign Up</button>
     <a href="#tests-section" class="drawer-nav" onclick="closeDrawer()"><span>Mock Test Section</span><span>→</span></a>
     <a href="#plans-section" class="drawer-nav" onclick="closeDrawer()"><span>Pass Pro Pricing</span><span>→</span></a>
   </aside>
@@ -1073,12 +1055,11 @@
             <option value="Defence CBT">Defence CBT (Agniveer / AFCAT / Navy / Navik)</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; min-height:44px;" id="authSubmitBtn">Continue</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Continue</button>
       </form>
     </div>
   </div>
 
-  <script src="data/ssc-tests.js"></script>
   <script>
     const SECRET_CODE = "5580";
     const ADMIN_SESSION_KEY = "ss_admin_5580_unlocked";
@@ -1106,22 +1087,16 @@
         accent: "#1D4ED8",
         questions: [
           {
-            sec: "General Intelligence & Reasoning",
+            sec: "Reasoning",
             ans: 2,
-            en: { q: "Find the missing number: 6, 12, 24, 48, ?", opts: ["72", "84", "96", "108"], exp: "Each term is multiplied by 2: 48 × 2 = 96." },
-            hi: { q: "लुप्त संख्या बताइए: 6, 12, 24, 48, ?", opts: ["72", "84", "96", "108"], exp: "प्रत्येक संख्या 2 से गुणा होती है: 48 × 2 = 96।" }
+            en: { q: "Find the next number: 6, 12, 24, 48, ?", opts: ["72", "84", "96", "108"], exp: "48 × 2 = 96." },
+            hi: { q: "अगली संख्या बताइए: 6, 12, 24, 48, ?", opts: ["72", "84", "96", "108"], exp: "48 × 2 = 96।" }
           },
           {
             sec: "General Awareness",
             ans: 1,
-            en: { q: "Which Article deals with Right to Equality before Law?", opts: ["Article 12", "Article 14", "Article 19", "Article 21"], exp: "Article 14 guarantees Right to Equality before Law." },
-            hi: { q: "विधि के समक्ष समता का अधिकार किस अनुच्छेद में है?", opts: ["अनुच्छेद 12", "अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 21"], exp: "अनुच्छेद 14 विधि के समक्ष समता देता है।" }
-          },
-          {
-            sec: "Quantitative Aptitude",
-            ans: 1,
-            en: { q: "A train running at 54 km/h crosses a pole in 12s. Length of train is:", opts: ["150 m", "180 m", "200 m", "220 m"], exp: "Speed = 15 m/s. Length = 15 × 12 = 180 m." },
-            hi: { q: "54 किमी/घंटा की चाल से चलती ट्रेन एक खंभे को 12 सेकंड में पार करती है। लंबाई है:", opts: ["150 मी", "180 मी", "200 मी", "220 मी"], exp: "चाल = 15 मी/से। लंबाई = 15 × 12 = 180 मीटर।" }
+            en: { q: "Which Article is for Right to Equality before Law?", opts: ["Article 12", "Article 14", "Article 19", "Article 21"], exp: "Article 14 guarantees Right to Equality." },
+            hi: { q: "विधि के समक्ष समता किस अनुच्छेद में है?", opts: ["अनुच्छेद 12", "अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 21"], exp: "अनुच्छेद 14 समता का अधिकार देता है।" }
           }
         ]
       },
@@ -1138,16 +1113,10 @@
         accent: "#0F766E",
         questions: [
           {
-            sec: "English Comprehension",
+            sec: "English",
             ans: 1,
-            en: { q: "Select the synonym of 'BENEVOLENT':", opts: ["Cruel", "Generous", "Harsh", "Rigid"], exp: "'Benevolent' means generous and kind." },
-            hi: { q: "'BENEVOLENT' का समानार्थी शब्द चुनें:", opts: ["Cruel", "Generous", "Harsh", "Rigid"], exp: "'Benevolent' का अर्थ दयालु या उदार (Generous) है।" }
-          },
-          {
-            sec: "General Awareness",
-            ans: 0,
-            en: { q: "Where is the headquarters of IAEA located?", opts: ["Vienna", "Geneva", "Paris", "London"], exp: "IAEA headquarters is in Vienna, Austria." },
-            hi: { q: "IAEA का मुख्यालय कहाँ स्थित है?", opts: ["वियना", "जिनेवा", "पेरिस", "लंदन"], exp: "IAEA का मुख्यालय वियना, ऑस्ट्रिया में है।" }
+            en: { q: "Synonym of 'BENEVOLENT':", opts: ["Cruel", "Generous", "Harsh", "Rigid"], exp: "'Benevolent' means generous." },
+            hi: { q: "'BENEVOLENT' का समानार्थी शब्द:", opts: ["Cruel", "Generous", "Harsh", "Rigid"], exp: "'Benevolent' का अर्थ दयालु/उदार है।" }
           }
         ]
       },
@@ -1164,10 +1133,10 @@
         accent: "#1E3A8A",
         questions: [
           {
-            sec: "Defence GK & Current",
+            sec: "Defence GK",
             ans: 0,
-            en: { q: "Headquarters of the Indian Air Force is in:", opts: ["New Delhi", "Mumbai", "Chennai", "Kolkata"], exp: "Indian Air Force HQ is in New Delhi." },
-            hi: { q: "भारतीय वायु सेना का मुख्यालय कहाँ है?", opts: ["नई दिल्ली", "मुंबई", "चेन्नई", "कोलकाता"], exp: "भारतीय वायु सेना का मुख्यालय नई दिल्ली में है।" }
+            en: { q: "Headquarters of Indian Air Force is in:", opts: ["New Delhi", "Mumbai", "Chennai", "Kolkata"], exp: "IAF HQ is in New Delhi." },
+            hi: { q: "भारतीय वायु सेना का मुख्यालय कहाँ है?", opts: ["नई दिल्ली", "मुंबई", "चेन्नई", "कोलकाता"], exp: "वायु सेना मुख्यालय नई दिल्ली में है।" }
           }
         ]
       }
@@ -1207,12 +1176,7 @@
 
     function syncAdminVisibility() {
       const unlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
-      const panel = document.getElementById("upload-mock-builder");
-      if (unlocked) {
-        panel.classList.add("unlocked");
-      } else {
-        panel.classList.remove("unlocked");
-      }
+      document.getElementById("upload-mock-builder").classList.toggle("unlocked", unlocked);
     }
 
     document.getElementById("lockAdminBtn").onclick = () => {
@@ -1275,7 +1239,7 @@
               </div>
               <div class="mock-actions">
                 ${canSolve
-                  ? `<a href="test.html?mockId=${encodeURIComponent(test.id)}" class="btn btn-primary">Solve Mock Test →</a>`
+                  ? `<button type="button" class="btn btn-primary" onclick="startLiveMock('${test.id}')">Solve Mock Test →</button>`
                   : `<a href="#plans-section" class="btn btn-outline">Unlock with Pass Pro</a>`
                 }
               </div>
@@ -1284,6 +1248,108 @@
         `;
       }).join("");
     }
+
+    // Built-in Live CBT Solver
+    let activeMock = null;
+    let qIdx = 0;
+    let qLang = "en";
+    let answers = [];
+    let timerInterval = null;
+
+    window.startLiveMock = function(mockId) {
+      const found = ALL_MOCKS.find(m => m.id === mockId);
+      if (!found || !Array.isArray(found.questions) || !found.questions.length) return;
+      activeMock = found;
+      qIdx = 0;
+      qLang = "en";
+      answers = Array(found.questions.length).fill(null);
+
+      const runner = document.getElementById("cbtRunner");
+      runner.classList.add("active");
+      document.getElementById("cbtCatBadge").textContent = found.category;
+      document.getElementById("cbtTitle").textContent = found.title;
+      document.getElementById("cbtResultBody").style.display = "none";
+      document.getElementById("cbtQuestionBody").style.display = "block";
+
+      let secs = (found.durationMinutes || 15) * 60;
+      clearInterval(timerInterval);
+      const updateTimer = () => {
+        const m = String(Math.floor(secs / 60)).padStart(2, "0");
+        const s = String(secs % 60).padStart(2, "0");
+        document.getElementById("cbtTimer").textContent = `${m}:${s}`;
+        if (secs <= 0) { clearInterval(timerInterval); submitLiveMock(); }
+        secs--;
+      };
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+
+      renderCbtQuestion();
+      runner.scrollIntoView({ behavior: "smooth" });
+    };
+
+    function renderCbtQuestion() {
+      const qObj = activeMock.questions[qIdx];
+      const txt = qObj[qLang] || qObj.en;
+      document.getElementById("cbtQuestionBody").innerHTML = `
+        <div style="font-size:13px; font-weight:700; color:var(--text-secondary);">Question ${qIdx + 1} of ${activeMock.questions.length} • ${qObj.sec || "General"}</div>
+        <div style="font-size:17px; font-weight:800; margin-top:6px;">${txt.q}</div>
+        <div>
+          ${txt.opts.map((opt, i) => `
+            <button type="button" class="opt-btn ${answers[qIdx] === i ? "selected" : ""}" onclick="pickCbtAns(${i})">${String.fromCharCode(65 + i)}. ${opt}</button>
+          `).join("")}
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="moveCbtQ(-1)" ${qIdx === 0 ? "disabled" : ""}>← Prev</button>
+          <button type="button" class="btn btn-outline" onclick="moveCbtQ(1)" ${qIdx === activeMock.questions.length - 1 ? "disabled" : ""}>Next →</button>
+          <button type="button" class="btn btn-primary" onclick="submitLiveMock()">Submit Test</button>
+        </div>
+      `;
+    }
+
+    window.pickCbtAns = (i) => { answers[qIdx] = i; renderCbtQuestion(); };
+    window.moveCbtQ = (step) => { qIdx = Math.max(0, Math.min(activeMock.questions.length - 1, qIdx + step)); renderCbtQuestion(); };
+
+    document.getElementById("toggleLangBtn").onclick = () => {
+      if (!activeMock) return;
+      qLang = qLang === "en" ? "hi" : "en";
+      renderCbtQuestion();
+    };
+
+    document.getElementById("closeCbtBtn").onclick = () => {
+      clearInterval(timerInterval);
+      document.getElementById("cbtRunner").classList.remove("active");
+    };
+
+    window.submitLiveMock = function() {
+      clearInterval(timerInterval);
+      let right = 0, wrong = 0, skip = 0;
+      const pos = activeMock.marksPerQuestion || 2;
+      const neg = activeMock.negativeMark || 0.5;
+
+      activeMock.questions.forEach((q, i) => {
+        if (answers[i] === null) skip++;
+        else if (answers[i] === q.ans) right++;
+        else wrong++;
+      });
+
+      const score = (right * pos - wrong * neg).toFixed(2);
+      document.getElementById("cbtQuestionBody").style.display = "none";
+      const resBox = document.getElementById("cbtResultBody");
+      resBox.style.display = "block";
+      resBox.innerHTML = `
+        <div style="font-size:18px; font-weight:800;">Score: ${score} • Correct: ${right} • Wrong: ${wrong} • Skipped: ${skip}</div>
+        <div style="margin-top:12px;">
+          ${activeMock.questions.map((q, i) => {
+            const d = q[qLang] || q.en;
+            return `<div style="border:1px solid var(--border); padding:10px; margin-bottom:8px; background:var(--bg-page);">
+              <strong>Q${i + 1}: ${d.q}</strong>
+              <div style="font-size:13px; margin-top:4px;">Correct: <strong>${String.fromCharCode(65 + q.ans)}. ${d.opts[q.ans]}</strong></div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Explanation: ${d.exp}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    };
 
     function setCategory(cat) {
       activeCat = cat;
@@ -1318,30 +1384,20 @@
 
     const previewBox = document.getElementById("thumbPreviewBox");
     function updatePreview(src) {
-      if (src) {
-        previewBox.innerHTML = `<img src="${src}" alt="Thumbnail Preview" />`;
-      } else {
-        previewBox.textContent = "No custom image selected (Auto 16:9 banner active)";
-      }
+      previewBox.innerHTML = src ? `<img src="${src}" alt="Thumbnail Preview" />` : "No custom image selected (Auto 16:9 banner active)";
     }
 
     document.getElementById("mThumbFile").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) { uploadedThumbDataUrl = ""; updatePreview(""); return; }
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedThumbDataUrl = ev.target.result;
-        updatePreview(uploadedThumbDataUrl);
-      };
+      reader.onload = (ev) => { uploadedThumbDataUrl = ev.target.result; updatePreview(uploadedThumbDataUrl); };
       reader.readAsDataURL(file);
     });
 
     document.getElementById("mThumbUrl").addEventListener("input", (e) => {
       const url = e.target.value.trim();
-      if (url) {
-        uploadedThumbDataUrl = url;
-        updatePreview(url);
-      }
+      if (url) { uploadedThumbDataUrl = url; updatePreview(url); }
     });
 
     document.getElementById("createMockForm").onsubmit = (e) => {
@@ -1351,7 +1407,7 @@
       let parsedQuestions = [];
       try {
         parsedQuestions = JSON.parse(document.getElementById("mQuestionsJson").value.trim());
-        if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
+        if (!Array.isArray(parsedQuestions) || !parsedQuestions.length) {
           alert("Please provide at least 1 question in JSON array format.");
           return;
         }
@@ -1422,10 +1478,7 @@
     backdrop.onclick = closeDrawer;
 
     const authModal = document.getElementById("authModal");
-    document.getElementById("openAuthModalBtn").onclick = () => {
-      closeDrawer();
-      authModal.classList.add("open");
-    };
+    document.getElementById("openAuthModalBtn").onclick = () => { closeDrawer(); authModal.classList.add("open"); };
     document.getElementById("closeAuthBtn").onclick = () => authModal.classList.remove("open");
     authModal.onclick = (e) => { if (e.target === authModal) authModal.classList.remove("open"); };
 
