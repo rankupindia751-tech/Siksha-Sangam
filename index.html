@@ -29,10 +29,43 @@
     html, body {
       max-width: 100%;
       overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
       background: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 38px; }
+    }
+
+    h2 {
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    h3 {
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     .container {
@@ -69,6 +102,7 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 800;
+      line-height: 1.2;
       text-decoration: none;
       border: 1px solid var(--border-strong);
       cursor: pointer;
@@ -110,6 +144,7 @@
       padding: 3px 8px;
       font-size: 10px;
       font-weight: 800;
+      line-height: 1.2;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       border: 1px solid transparent;
@@ -157,7 +192,7 @@
       display: block;
       font-size: 17px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .brand-sub {
@@ -229,23 +264,11 @@
       border-radius: 50%;
     }
 
-    .hero-dark h1 {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .hero-dark h1 { font-size: 35px; }
-    }
-
     .hero-dark h1 span { color: #60A5FA; }
 
     .hero-dark p {
-      font-size: 14px;
       color: #CBD5E1;
-      margin-bottom: 18px;
+      margin: 10px 0 18px;
     }
 
     .hero-cta-row {
@@ -289,7 +312,6 @@
       flex-wrap: wrap;
     }
 
-    .section-head h2 { font-size: 18px; font-weight: 800; }
     .section-head span { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 
     .exam-strip {
@@ -317,8 +339,8 @@
       background: var(--brand-soft);
     }
 
-    .exam-box strong { font-size: 14px; font-weight: 800; }
-    .exam-box span { font-size: 11px; color: var(--text-secondary); }
+    .exam-box strong { font-size: 14px; font-weight: 800; line-height: 1.25; }
+    .exam-box span { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
 
     .filter-toolbar {
       display: flex;
@@ -344,6 +366,7 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
+      line-height: 1.2;
       text-transform: uppercase;
       background: var(--bg-surface);
       color: var(--text-secondary);
@@ -444,7 +467,7 @@
     }
 
     .mock-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
-    .mock-title { font-size: 15px; font-weight: 800; line-height: 1.35; margin-bottom: 4px; }
+    .mock-title { margin-bottom: 4px; }
     .mock-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
 
     .mock-specs {
@@ -457,11 +480,10 @@
       margin-bottom: 12px;
     }
 
-    .spec-box span { display: block; font-size: 10px; color: var(--text-muted); }
-    .spec-box strong { font-size: 12px; font-weight: 800; }
+    .spec-box span { display: block; font-size: 10px; color: var(--text-muted); line-height: 1.25; }
+    .spec-box strong { font-size: 12px; font-weight: 800; line-height: 1.25; }
     .mock-actions .btn { width: 100%; }
 
-    /* Live CBT Solver Box */
     .cbt-runner {
       display: none;
       background: var(--bg-surface);
@@ -489,7 +511,6 @@
       font-weight: 700;
     }
 
-    /* Pass Pro Plans */
     .plans-section { padding: 6px 0 32px; }
     .plans-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .plans-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
@@ -505,7 +526,7 @@
     .plan-card.featured { border: 2px solid var(--brand); }
     .plan-head { display: flex; align-items: center; justify-content: space-between; }
     .plan-logo { width: 28px; height: 28px; object-fit: contain; }
-    .plan-price { font-size: 25px; font-weight: 800; }
+    .plan-price { font-size: 25px; font-weight: 800; line-height: 1.2; }
     .plan-price small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
     .plan-features {
       list-style: none;
@@ -519,7 +540,6 @@
       margin-bottom: auto;
     }
 
-    /* Hidden Secret Uploader (5580 in Name + Email + Password) */
     .creator-card {
       display: none;
       background: var(--bg-surface);
@@ -572,7 +592,6 @@
     }
     .thumb-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Drawer & Modal */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -673,6 +692,7 @@
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
+      line-height: 1.2;
       color: var(--text-secondary);
       text-decoration: none;
       cursor: pointer;
@@ -784,7 +804,6 @@
 
     <div class="cards-grid" id="cardsGrid"></div>
 
-    <!-- Built-In Instant CBT Solver (Works 100% even if test.html isn't used) -->
     <section class="cbt-runner" id="cbtRunner">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
         <div>
@@ -802,7 +821,6 @@
       <div id="cbtResultBody" style="display:none; margin-top:14px;"></div>
     </section>
 
-    <!-- Pass Pro Pricing Section -->
     <section class="plans-section" id="plans-section">
       <div class="section-head">
         <h2>Siksha Sangam Pass Pro Pricing</h2>
@@ -815,7 +833,7 @@
             <span class="badge badge-blue">MONTHLY SPRINT</span>
             <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
           </div>
-          <h3 style="font-size:17px; font-weight:800;">Pass Pro Monthly</h3>
+          <h3>Pass Pro Monthly</h3>
           <div class="plan-price">₹99 <small>/ 30 days</small></div>
           <ul class="plan-features">
             <li>✓ All SSC &amp; CBT Defence Mock Tests</li>
@@ -830,7 +848,7 @@
             <span class="badge badge-amber">MOST POPULAR</span>
             <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
           </div>
-          <h3 style="font-size:17px; font-weight:800;">Pass Pro Annual</h3>
+          <h3>Pass Pro Annual</h3>
           <div class="plan-price">₹199 <small>/ 1 year</small></div>
           <ul class="plan-features">
             <li>✓ Unlimited Mocks across SSC &amp; Defence CBT</li>
@@ -845,7 +863,7 @@
             <span class="badge badge-green">2-YEAR PACK</span>
             <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
           </div>
-          <h3 style="font-size:17px; font-weight:800;">Pass Pro 2-Year</h3>
+          <h3>Pass Pro 2-Year</h3>
           <div class="plan-price">₹349 <small>/ 2 years</small></div>
           <ul class="plan-features">
             <li>✓ Everything in Annual Pass Pro</li>
@@ -857,12 +875,11 @@
       </div>
     </section>
 
-    <!-- Hidden Secret Uploader (Visible only when 5580 is entered in Name + Email + Password) -->
     <section class="creator-card" id="upload-mock-builder">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           <span class="badge badge-amber">ADMIN MOCK UPLOADER</span>
-          <h2 style="font-size:19px; font-weight:800; margin-top:6px;">Upload Mock Test with Thumbnail &amp; Category</h2>
+          <h2 style="margin-top:6px;">Upload Mock Test with Thumbnail &amp; Category</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-outline" id="resetMocksBtn" style="padding:8px 12px; font-size:12px;">Reset Default</button>
@@ -1249,7 +1266,6 @@
       }).join("");
     }
 
-    // Built-in Live CBT Solver
     let activeMock = null;
     let qIdx = 0;
     let qLang = "en";
