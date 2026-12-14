@@ -35,13 +35,17 @@
       max-width: 100%;
       overflow-x: hidden;
       font-family: var(--font-body);
-      font-size: 14.5px;
+      font-size: 15.5px;
       line-height: 1.6;
       background: var(--bg-page);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+    }
+
+    @media (min-width: 768px) {
+      html, body { font-size: 14.5px; }
     }
 
     button, input, select, textarea {
@@ -54,9 +58,9 @@
     }
 
     h1 {
-      font-size: 30px;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      font-size: 29px;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
       font-weight: 800;
     }
 
@@ -65,24 +69,36 @@
     }
 
     h2 {
-      font-size: 20px;
+      font-size: 21px;
       line-height: 1.25;
       letter-spacing: -0.02em;
       font-weight: 800;
       color: var(--text-primary);
     }
 
+    @media (min-width: 768px) {
+      h2 { font-size: 20px; }
+    }
+
     h3 {
-      font-size: 15.5px;
+      font-size: 17px;
       line-height: 1.35;
       letter-spacing: -0.01em;
       font-weight: 700;
       color: var(--text-primary);
     }
 
+    @media (min-width: 768px) {
+      h3 { font-size: 15.5px; }
+    }
+
     p {
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.65;
+    }
+
+    @media (min-width: 768px) {
+      p { font-size: 14.5px; }
     }
 
     .tabular {
@@ -97,8 +113,8 @@
     }
 
     .ico {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       stroke-width: 2;
       stroke-linecap: round;
@@ -110,8 +126,8 @@
     }
 
     .ico-sm {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
     }
 
     .btn {
@@ -119,8 +135,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
-      font-size: 13px;
+      padding: 12px 16px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.005em;
@@ -129,6 +145,10 @@
       cursor: pointer;
       background: var(--bg-surface);
       color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .btn { padding: 10px 16px; font-size: 13px; }
     }
 
     .btn-primary {
@@ -162,12 +182,12 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
-      font-size: 10.5px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.2;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       border: 1px solid transparent;
     }
 
@@ -182,7 +202,7 @@
       z-index: 40;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      height: 62px;
+      height: 64px;
       display: flex;
       align-items: center;
     }
@@ -203,15 +223,15 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
     .brand-name {
       display: block;
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -219,10 +239,10 @@
 
     .brand-sub {
       display: block;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--brand);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       margin-top: 2px;
     }
@@ -269,14 +289,14 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #93C5FD;
       background: rgba(37, 99, 235, 0.24);
       border: 1px solid rgba(147, 197, 253, 0.35);
-      padding: 5px 10px;
+      padding: 6px 10px;
       margin-bottom: 12px;
     }
 
@@ -318,17 +338,17 @@
     .kpi-cell {
       background: #162036;
       border: 1px solid #263554;
-      padding: 10px 12px;
+      padding: 11px 12px;
     }
 
     .kpi-cell strong {
       display: block;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #FFFFFF;
     }
-    .kpi-cell span { font-size: 11.5px; color: #94A3B8; }
+    .kpi-cell span { font-size: 12px; color: #94A3B8; }
 
     .section-block { padding: 24px 0 8px; }
 
@@ -341,7 +361,7 @@
       flex-wrap: wrap;
     }
 
-    .section-head span { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .section-head span { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
 
     .exam-strip {
       display: grid;
@@ -355,7 +375,7 @@
     .exam-box {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      padding: 12px;
+      padding: 13px 12px;
       text-align: left;
       cursor: pointer;
       display: flex;
@@ -368,8 +388,13 @@
       background: var(--brand-soft);
     }
 
-    .exam-box strong { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-    .exam-box span { font-size: 11.5px; color: var(--text-secondary); line-height: 1.3; }
+    .exam-box strong { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .exam-box span { font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
+
+    @media (min-width: 768px) {
+      .exam-box strong { font-size: 14px; }
+      .exam-box span { font-size: 11.5px; }
+    }
 
     .filter-toolbar {
       display: flex;
@@ -391,8 +416,8 @@
 
     .f-tab {
       white-space: nowrap;
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 9px 13px;
+      font-size: 12.5px;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: 0.02em;
@@ -401,6 +426,10 @@
       color: var(--text-secondary);
       border: 1px solid var(--border-strong);
       cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .f-tab { padding: 8px 12px; font-size: 12px; }
     }
 
     .f-tab.active {
@@ -414,13 +443,17 @@
 
     .search-input {
       width: 100%;
-      height: 40px;
+      height: 42px;
       padding: 0 12px 0 38px;
-      font-size: 14px;
+      font-size: 15px;
       background: var(--bg-surface);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
       outline: none;
+    }
+
+    @media (min-width: 768px) {
+      .search-input { height: 40px; font-size: 14px; }
     }
 
     .search-svg {
@@ -437,12 +470,12 @@
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 18px;
       padding-bottom: 28px;
       align-items: start;
     }
 
-    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
     @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .mock-card {
@@ -452,9 +485,11 @@
       flex-direction: column;
     }
 
+    /* 100% Exact 16:9 YouTube Thumbnail Ratio */
     .thumb-16x9 {
       width: 100%;
-      height: 170px;
+      aspect-ratio: 16 / 9;
+      height: auto;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -486,17 +521,21 @@
     }
 
     .attempt-pill {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-primary);
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border);
-      padding: 4px 7px;
+      padding: 4px 8px;
     }
 
     .mock-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
-    .mock-title { margin-bottom: 4px; }
-    .mock-sub { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
+    .mock-title { margin-bottom: 5px; }
+    .mock-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
+
+    @media (min-width: 768px) {
+      .mock-sub { font-size: 13px; }
+    }
 
     .mock-specs {
       display: grid;
@@ -508,8 +547,14 @@
       margin-bottom: 12px;
     }
 
-    .spec-box span { display: block; font-size: 10.5px; color: var(--text-muted); line-height: 1.25; }
-    .spec-box strong { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+    .spec-box span { display: block; font-size: 11px; color: var(--text-muted); line-height: 1.25; }
+    .spec-box strong { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+
+    @media (min-width: 768px) {
+      .spec-box span { font-size: 10.5px; }
+      .spec-box strong { font-size: 12.5px; }
+    }
+
     .mock-actions .btn { width: 100%; }
 
     .cbt-screen {
@@ -549,15 +594,20 @@
     .opt-btn {
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-top: 8px;
-      font-size: 14.5px;
+      font-size: 15.5px;
       line-height: 1.5;
       background: var(--bg-page);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
       cursor: pointer;
     }
+
+    @media (min-width: 768px) {
+      .opt-btn { padding: 12px 14px; font-size: 14.5px; }
+    }
+
     .opt-btn.selected {
       background: var(--brand-soft);
       border-color: var(--brand);
@@ -579,19 +629,23 @@
     .plan-card.featured { border: 2px solid var(--brand); }
     .plan-head { display: flex; align-items: center; justify-content: space-between; }
     .plan-logo { width: 28px; height: 28px; object-fit: contain; }
-    .plan-price { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
-    .plan-price small { font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--text-muted); }
+    .plan-price { font-size: 27px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+    .plan-price small { font-family: var(--font-body); font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
     .plan-features {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 13.5px;
+      gap: 7px;
+      font-size: 14px;
       line-height: 1.5;
       color: var(--text-secondary);
       border-top: 1px solid var(--border);
       padding-top: 10px;
       margin-bottom: auto;
+    }
+
+    @media (min-width: 768px) {
+      .plan-features { font-size: 13.5px; gap: 6px; }
     }
 
     .creator-card {
@@ -609,12 +663,12 @@
       .creator-grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .field-lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .field-lbl { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
     .field-ctrl {
       width: 100%;
-      height: 40px;
+      height: 42px;
       padding: 0 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -623,25 +677,28 @@
       width: 100%;
       min-height: 130px;
       padding: 10px 12px;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.5;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
     }
 
+    /* 16:9 Preview Box Matching YouTube */
     .thumb-preview-box {
       width: 100%;
-      max-width: 320px;
-      height: 160px;
+      aspect-ratio: 16 / 9;
+      height: auto;
       border: 1px solid var(--border-strong);
       background: var(--bg-page);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
+      padding: 8px;
+      text-align: center;
     }
     .thumb-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -673,7 +730,7 @@
     }
     .drawer.open { transform: translateX(0); }
 
-    .drawer-box { background: var(--bg-page); border: 1px solid var(--border); padding: 12px; font-size: 13px; }
+    .drawer-box { background: var(--bg-page); border: 1px solid var(--border); padding: 12px; font-size: 13.5px; }
     .drawer-nav {
       display: flex;
       align-items: center;
@@ -683,7 +740,7 @@
       text-decoration: none;
       color: var(--text-primary);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .modal-bg {
@@ -708,8 +765,8 @@
 
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-strong); margin-bottom: 14px; }
     .auth-tab-btn {
-      padding: 9px;
-      font-size: 13px;
+      padding: 10px;
+      font-size: 13.5px;
       font-weight: 700;
       border: none;
       background: var(--bg-page);
@@ -723,7 +780,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 60px;
+      height: 62px;
       background: var(--bg-surface);
       border-top: 1px solid var(--border);
       display: grid;
@@ -741,7 +798,7 @@
       background: none;
       border: none;
       border-right: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.2;
       color: var(--text-secondary);
@@ -754,10 +811,10 @@
     .footer {
       background: var(--bg-dark);
       color: #CBD5E1;
-      padding: 22px 0 80px;
-      font-size: 12.5px;
+      padding: 22px 0 82px;
+      font-size: 13px;
     }
-    @media (min-width: 768px) { .footer { padding-bottom: 24px; font-size: 13px; } }
+    @media (min-width: 768px) { .footer { padding-bottom: 24px; } }
   </style>
 </head>
 <body>
@@ -795,7 +852,7 @@
       </div>
 
       <aside class="hero-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #1E293B; font-size:12px; font-weight:700; letter-spacing:0.04em;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #1E293B; font-size:12.5px; font-weight:700; letter-spacing:0.04em;">
           <span>MOCK TEST HUB</span>
           <span class="badge badge-green">Live CBT</span>
         </div>
@@ -966,13 +1023,13 @@
 
         <div class="creator-grid creator-grid-2" style="margin-top:0; align-items:start;">
           <div>
-            <label class="field-lbl">Thumbnail Image Upload OR Image URL</label>
+            <label class="field-lbl">Thumbnail Image Upload OR Image URL (16:9)</label>
             <input type="file" id="mThumbFile" accept="image/*" class="field-ctrl" style="padding:7px; margin-bottom:8px;" />
             <input type="url" id="mThumbUrl" class="field-ctrl" placeholder="Optional: Thumbnail image URL (https://...)" />
           </div>
 
           <div>
-            <label class="field-lbl">16:9 Thumbnail Preview</label>
+            <label class="field-lbl">16:9 YouTube Ratio Thumbnail Preview</label>
             <div class="thumb-preview-box" id="thumbPreviewBox">No custom image selected (Auto 16:9 banner active)</div>
           </div>
         </div>
@@ -1011,13 +1068,13 @@
           <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" style="width:28px; height:28px; object-fit:contain;" />
           <div>
             <span class="badge badge-blue" id="cbtCatBadge">CBT TEST</span>
-            <span id="cbtTitle" style="font-size:15px; font-weight:700; margin-left:8px; color:#FFFFFF;">Mock Test</span>
+            <span id="cbtTitle" style="font-size:15.5px; font-weight:700; margin-left:8px; color:#FFFFFF;">Mock Test</span>
           </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <button class="btn btn-ghost-light" id="toggleLangBtn" style="padding:6px 10px; font-size:12px;">EN / HI</button>
-          <span class="badge badge-amber tabular" id="cbtTimer" style="font-size:13px; padding:6px 10px;">15:00</span>
-          <button class="btn btn-outline" id="closeCbtBtn" style="padding:6px 10px; font-size:12px;">Exit Test</button>
+          <button class="btn btn-ghost-light" id="toggleLangBtn" style="padding:7px 11px; font-size:12.5px;">EN / HI</button>
+          <span class="badge badge-amber tabular" id="cbtTimer" style="font-size:13.5px; padding:7px 11px;">15:00</span>
+          <button class="btn btn-outline" id="closeCbtBtn" style="padding:7px 11px; font-size:12.5px;">Exit Test</button>
         </div>
       </div>
     </div>
@@ -1085,7 +1142,7 @@
 
     <div class="drawer-box" id="userStatusBox">
       <strong>Guest Aspirant</strong>
-      <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Streak: <strong>1 Day</strong> • Pass Pro: <strong>Inactive</strong></div>
+      <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">Streak: <strong>1 Day</strong> • Pass Pro: <strong>Inactive</strong></div>
     </div>
 
     <button class="btn btn-primary" id="openAuthModalBtn" style="width:100%;">Login / Sign Up</button>
@@ -1245,7 +1302,7 @@
       const active = hasPass();
       document.getElementById("userStatusBox").innerHTML = `
         <strong>${name && name !== SECRET_CODE ? name : "Guest Aspirant"}</strong>
-        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+        <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
           ${exam ? `Target: <strong>${exam}</strong> • ` : ""}Streak: <strong>1 Day</strong> • Pass Pro: <strong>${active ? "Active ✓" : "Inactive"}</strong>
         </div>
       `;
@@ -1369,8 +1426,8 @@
       const qObj = activeMock.questions[qIdx];
       const txt = qObj[qLang] || qObj.en;
       document.getElementById("cbtQuestionBody").innerHTML = `
-        <div class="tabular" style="font-size:12.5px; font-weight:700; color:var(--text-secondary);">Question ${qIdx + 1} of ${activeMock.questions.length} • ${qObj.sec || "General"}</div>
-        <div style="font-family:var(--font-display); font-size:18.5px; font-weight:700; line-height:1.4; margin-top:8px;">${txt.q}</div>
+        <div class="tabular" style="font-size:13px; font-weight:700; color:var(--text-secondary);">Question ${qIdx + 1} of ${activeMock.questions.length} • ${qObj.sec || "General"}</div>
+        <div style="font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.4; margin-top:8px;">${txt.q}</div>
         <div>
           ${txt.opts.map((opt, i) => `
             <button type="button" class="opt-btn ${answers[qIdx] === i ? "selected" : ""}" onclick="pickCbtAns(${i})"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</button>
@@ -1422,8 +1479,8 @@
             const d = q[qLang] || q.en;
             return `<div style="border:1px solid var(--border); padding:12px; margin-bottom:10px; background:var(--bg-page);">
               <strong>Q${i + 1}: ${d.q}</strong>
-              <div style="font-size:13.5px; margin-top:4px;">Correct: <strong>${String.fromCharCode(65 + q.ans)}. ${d.opts[q.ans]}</strong></div>
-              <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Explanation: ${d.exp}</div>
+              <div style="font-size:14px; margin-top:4px;">Correct: <strong>${String.fromCharCode(65 + q.ans)}. ${d.opts[q.ans]}</strong></div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Explanation: ${d.exp}</div>
             </div>`;
           }).join("")}
         </div>
