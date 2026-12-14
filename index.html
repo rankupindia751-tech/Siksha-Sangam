@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siksha Sangam — SSC &amp; Defence CBT Mock Test Platform</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .ico-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      height: 62px;
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 18px;
+      height: 2px;
+      background: var(--text-primary);
+      display: block;
+    }
+
+    .hero-dark {
+      background: linear-gradient(135deg, #090D16 0%, #111C35 60%, #172554 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid #1E293B;
+      padding: 24px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .hero-dark { padding: 40px 0; }
+      .hero-grid { grid-template-columns: 1.35fr 0.85fr; gap: 32px; }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93C5FD;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      padding: 5px 9px;
+      margin-bottom: 12px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #22C55E;
+      border-radius: 50%;
+    }
+
+    .hero-dark h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-dark h1 { font-size: 36px; }
+    }
+
+    .hero-dark h1 span { color: #60A5FA; }
+
+    .hero-dark p {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-cta-row { flex-direction: row; flex-wrap: wrap; }
+      .hero-cta-row .btn { width: auto; padding: 12px 18px; }
+    }
+
+    .hero-cta-row .btn { width: 100%; min-height: 44px; }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-card {
+      background: #0F172A;
+      border: 1px solid #334155;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-cell {
+      background: #162036;
+      border: 1px solid #263554;
+      padding: 10px 12px;
+    }
+
+    .kpi-cell strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .kpi-cell span {
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .section-block { padding: 22px 0 8px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .exam-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) { .exam-strip { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+    @media (min-width: 1024px) { .exam-strip { grid-template-columns: repeat(6, 1fr); } }
+
+    .exam-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 62px;
+    }
+
+    .exam-box:hover, .exam-box.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .exam-box strong { font-size: 14px; font-weight: 800; }
+    .exam-box span { font-size: 11px; color: var(--text-secondary); }
+
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .f-tab {
+      white-space: nowrap;
+      padding: 8px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .f-tab.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .search-box { width: 300px; }
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 38px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand);
+    }
+
+    .search-svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-bottom: 28px;
+    }
+
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+    @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
+    .mock-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-16x9 {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .thumb-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .thumb-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .attempt-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+    }
+
+    .mock-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .mock-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .mock-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .mock-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .spec-box span { display: block; font-size: 10px; color: var(--text-muted); }
+    .spec-box strong { font-size: 12px; font-weight: 800; }
+
+    .mock-actions { margin-top: auto; display: flex; gap: 8px; }
+    .mock-actions .btn { flex: 1; min-height: 42px; }
+
+    .plans-section {
+      padding: 6px 0 32px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .plans-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--brand);
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-logo {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .plan-price {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .plan-price small {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-bottom: auto;
+    }
+
+    .creator-card {
+      display: none;
+      background: var(--bg-surface);
+      border: 2px solid var(--brand);
+      padding: 18px;
+      margin-bottom: 32px;
+    }
+
+    .creator-card.unlocked {
+      display: block;
+    }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .creator-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .creator-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .field-ctrl {
+      width: 100%;
+      height: 40px;
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .field-ta {
+      width: 100%;
+      min-height: 135px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .thumb-preview-box {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 340px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .thumb-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.55);
+      z-index: 50;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 310px;
+      max-width: 88vw;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      z-index: 60;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .drawer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--bg-surface);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.6);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      width: 100%;
+      max-width: 440px;
+      padding: 18px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      padding: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 35;
+    }
+    @media (min-width: 768px) { .bottom-bar { display: none; } }
+
+    .b-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .b-btn:last-child { border-right: none; }
+    .b-btn.active { color: var(--brand); background: var(--brand-soft); }
+
+    .footer {
+      background: var(--bg-dark);
+      color: #CBD5E1;
+      padding: 22px 0 80px;
+      font-size: 12px;
+    }
+    @media (min-width: 768px) { .footer { padding-bottom: 24px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Siksha Sangam</span>
+          <span class="brand-sub">SSC &amp; Defence CBT Portal</span>
+        </div>
+      </a>
+      <button class="menu-btn" id="openDrawerBtn" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-dark">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>2026 CBT Mock Engine • EN &amp; HI</span>
+        </div>
+        <h1>Practice <span>SSC &amp; Defence CBT</span> Mock Tests</h1>
+        <p>
+          Attempt full-length mock tests and topic boosters for SSC CGL, CHSL, MTS, GD, CPO, and CBT-based Defence exams (Agniveer Vayu, AFCAT, Navy INET &amp; Coast Guard Navik).
+        </p>
+        <div class="hero-cta-row">
+          <a href="#tests-section" class="btn btn-primary">Start Free Mock Test →</a>
+          <a href="#plans-section" class="btn btn-ghost-light">View Pass Pro Plans</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #1E293B; font-size:12px; font-weight:800;">
+          <span>MOCK TEST HUB</span>
+          <span class="badge badge-green">Live CBT</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-cell"><strong id="heroTotalTests">0</strong><span>Mock Tests</span></div>
+          <div class="kpi-cell"><strong>EN / HI</strong><span>Bilingual Mode</span></div>
+          <div class="kpi-cell"><strong>6 Tracks</strong><span>SSC &amp; Defence</span></div>
+          <div class="kpi-cell"><strong>₹99 Onwards</strong><span>Pass Pro Plans</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container section-block">
+    <div class="section-head">
+      <h2>Select Exam Category</h2>
+      <span>Tap to filter</span>
+    </div>
+    <div class="exam-strip">
+      <button class="exam-box" data-cat="CGL"><strong>SSC CGL</strong><span>Tier-1 &amp; Mocks</span></button>
+      <button class="exam-box" data-cat="CHSL"><strong>SSC CHSL</strong><span>10+2 Series</span></button>
+      <button class="exam-box" data-cat="MTS"><strong>SSC MTS</strong><span>Session-I &amp; II</span></button>
+      <button class="exam-box" data-cat="GD"><strong>SSC GD</strong><span>Constable CBT</span></button>
+      <button class="exam-box" data-cat="CPO"><strong>SSC CPO</strong><span>SI Paper-1</span></button>
+      <button class="exam-box" data-cat="DEFENCE"><strong>Defence CBT</strong><span>Agniveer, AFCAT, Navy</span></button>
+    </div>
+  </section>
+
+  <main class="container section-block" id="tests-section">
+    <div class="section-head">
+      <h2>Mock Test Section</h2>
+      <span id="testCountLabel">0 Tests</span>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="f-tab active" data-cat="ALL">All</button>
+        <button class="f-tab" data-cat="FREE">Free</button>
+        <button class="f-tab" data-cat="CGL">CGL</button>
+        <button class="f-tab" data-cat="CHSL">CHSL</button>
+        <button class="f-tab" data-cat="MTS">MTS</button>
+        <button class="f-tab" data-cat="GD">GD</button>
+        <button class="f-tab" data-cat="CPO">CPO</button>
+        <button class="f-tab" data-cat="DEFENCE">Defence CBT</button>
+      </div>
+
+      <div class="search-box">
+        <span class="search-svg" aria-hidden="true">
+          <svg class="ico ico-sm" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search mock test..." aria-label="Search mock test" />
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <section class="plans-section" id="plans-section">
+      <div class="section-head">
+        <h2>Siksha Sangam Pass Pro Pricing</h2>
+        <span>Unlock All Mock Tests</span>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-head">
+            <span class="badge badge-blue">MONTHLY SPRINT</span>
+            <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
+          </div>
+          <h3 style="font-size:17px; font-weight:800;">Pass Pro Monthly</h3>
+          <div class="plan-price">₹99 <small>/ 30 days</small></div>
+          <ul class="plan-features">
+            <li>✓ All SSC &amp; CBT Defence Mock Tests</li>
+            <li>✓ Bilingual English &amp; Hindi Toggle</li>
+            <li>✓ Instant Score &amp; Solutions</li>
+          </ul>
+          <button class="btn btn-outline plan-buy-btn" style="width:100%; min-height:44px;">Select Monthly</button>
+        </div>
+
+        <div class="plan-card featured">
+          <div class="plan-head">
+            <span class="badge badge-amber">MOST POPULAR</span>
+            <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
+          </div>
+          <h3 style="font-size:17px; font-weight:800;">Pass Pro Annual</h3>
+          <div class="plan-price">₹199 <small>/ 1 year</small></div>
+          <ul class="plan-features">
+            <li>✓ Unlimited Mocks across SSC &amp; Defence CBT</li>
+            <li>✓ SSC CGL, CHSL, MTS, GD, CPO &amp; Agniveer</li>
+            <li>✓ Priority Access to All New Tests</li>
+          </ul>
+          <button class="btn btn-primary plan-buy-btn" style="width:100%; min-height:44px;">Unlock Annual Pass</button>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-head">
+            <span class="badge badge-green">2-YEAR PACK</span>
+            <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
+          </div>
+          <h3 style="font-size:17px; font-weight:800;">Pass Pro 2-Year</h3>
+          <div class="plan-price">₹349 <small>/ 2 years</small></div>
+          <ul class="plan-features">
+            <li>✓ Everything in Annual Pass Pro</li>
+            <li>✓ Multi-Exam Complete Test Access</li>
+            <li>✓ Best Long-Term Value</li>
+          </ul>
+          <button class="btn btn-outline plan-buy-btn" style="width:100%; min-height:44px;">Select 2-Year Pass</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mock Test Upload Section (Visible only after entering 5580 in Name, Email, and Password) -->
+    <section class="creator-card" id="upload-mock-builder">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <span class="badge badge-amber">ADMIN MOCK UPLOADER</span>
+          <h2 style="font-size:19px; font-weight:800; margin-top:6px;">Upload Mock Test with Thumbnail &amp; Category</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" id="resetMocksBtn" style="padding:8px 12px; font-size:12px;">Reset Default</button>
+          <button class="btn btn-dark" id="lockAdminBtn" style="padding:8px 12px; font-size:12px;">Lock &amp; Hide</button>
+        </div>
+      </div>
+
+      <form id="createMockForm" class="creator-grid">
+        <div class="creator-grid creator-grid-3" style="margin-top:0;">
+          <div>
+            <label class="field-lbl">Select Category</label>
+            <select id="mCategory" class="field-ctrl" required>
+              <option value="CGL">SSC CGL (CGL)</option>
+              <option value="CHSL">SSC CHSL (CHSL)</option>
+              <option value="MTS">SSC MTS (MTS)</option>
+              <option value="GD">SSC GD (GD)</option>
+              <option value="CPO">SSC CPO (CPO)</option>
+              <option value="DEFENCE">Defence CBT (DEFENCE)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-lbl">Mock Test Title</label>
+            <input type="text" id="mTitle" class="field-ctrl" placeholder="e.g. SSC CGL Tier-1 Mock Test #02" required />
+          </div>
+
+          <div>
+            <label class="field-lbl">Access Type</label>
+            <select id="mAccess" class="field-ctrl">
+              <option value="free">Free for All Students</option>
+              <option value="pro">Pass Pro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="creator-grid creator-grid-3" style="margin-top:0;">
+          <div>
+            <label class="field-lbl">Duration (Minutes)</label>
+            <input type="number" id="mDuration" class="field-ctrl" value="20" min="1" required />
+          </div>
+          <div>
+            <label class="field-lbl">Marks per Question</label>
+            <input type="number" id="mMarksPerQ" class="field-ctrl" value="2" step="0.5" required />
+          </div>
+          <div>
+            <label class="field-lbl">Negative Marking per Wrong</label>
+            <input type="number" id="mNegMark" class="field-ctrl" value="0.5" step="0.25" required />
+          </div>
+        </div>
+
+        <div class="creator-grid creator-grid-2" style="margin-top:0; align-items:start;">
+          <div>
+            <label class="field-lbl">Thumbnail Image Upload OR Image URL</label>
+            <input type="file" id="mThumbFile" accept="image/*" class="field-ctrl" style="padding:7px; margin-bottom:8px;" />
+            <input type="url" id="mThumbUrl" class="field-ctrl" placeholder="Optional: Thumbnail image URL (https://...)" />
+          </div>
+
+          <div>
+            <label class="field-lbl">16:9 Thumbnail Preview</label>
+            <div class="thumb-preview-box" id="thumbPreviewBox">No custom image selected (Auto 16:9 banner active)</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-lbl">Questions JSON Array</label>
+          <textarea id="mQuestionsJson" class="field-ta" required>[
+  {
+    "sec": "General Awareness",
+    "ans": 1,
+    "en": {
+      "q": "Who is known as the Father of the Indian Constitution?",
+      "opts": ["Mahatma Gandhi", "Dr. B. R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"],
+      "exp": "Dr. B. R. Ambedkar is widely known as the Father of the Indian Constitution."
+    },
+    "hi": {
+      "q": "भारतीय संविधान के जनक के रूप में किसे जाना जाता है?",
+      "opts": ["महात्मा गांधी", "डॉ. बी. आर. आंबेडकर", "जवाहरलाल नेहरू", "सरदार पटेल"],
+      "exp": "डॉ. बी. आर. आंबेडकर को भारतीय संविधान का जनक कहा जाता है।"
+    }
+  }
+]</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:fit-content; min-height:44px; padding:0 20px;">
+          + Upload &amp; Publish Mock Test
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <div><strong style="color:#FFFFFF;">Siksha Sangam</strong> — SSC &amp; Defence CBT Mock Test Platform</div>
+      <div>SSC CGL • CHSL • MTS • GD • CPO • Defence CBT</div>
+    </div>
+  </footer>
+
+  <nav class="bottom-bar" aria-label="Bottom Navigation">
+    <button class="b-btn active" data-bnav="ALL">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="9" y1="13" x2="15" y2="13"></line>
+        <line x1="9" y1="17" x2="15" y2="17"></line>
+      </svg>
+      <span>Tests</span>
+    </button>
+
+    <button class="b-btn" data-bnav="FREE">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span>Free</span>
+    </button>
+
+    <a href="#plans-section" class="b-btn">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+      <span>Pass Pro</span>
+    </a>
+
+    <button class="b-btn" id="bottomMenuBtn">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <div class="backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sideDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border);">
+      <div style="display:flex; align-items:center; gap:8px; font-weight:800;">
+        <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Logo" style="width:26px; height:26px; object-fit:contain;" />
+        <span>Siksha Sangam</span>
+      </div>
+      <button class="btn btn-outline" id="closeDrawerBtn" style="padding:5px 10px;">✕</button>
+    </div>
+
+    <div class="drawer-box" id="userStatusBox">
+      <strong>Guest Aspirant</strong>
+      <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Streak: <strong>1 Day</strong> • Pass Pro: <strong>Inactive</strong></div>
+    </div>
+
+    <button class="btn btn-primary" id="openAuthModalBtn" style="width:100%; min-height:42px;">Login / Sign Up</button>
+
+    <a href="#tests-section" class="drawer-nav" onclick="closeDrawer()"><span>Mock Test Section</span><span>→</span></a>
+    <a href="#plans-section" class="drawer-nav" onclick="closeDrawer()"><span>Pass Pro Pricing</span><span>→</span></a>
+  </aside>
+
+  <div class="modal-bg" id="authModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" style="width:26px; height:26px; object-fit:contain;" />
+          <h3 style="font-size:17px; font-weight:800;">Student Login / Sign Up</h3>
+        </div>
+        <button class="btn btn-outline" id="closeAuthBtn" style="padding:5px 10px;">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabLoginBtn">Login</button>
+        <button type="button" class="auth-tab-btn" id="tabSignupBtn">Sign Up</button>
+      </div>
+
+      <form id="authForm">
+        <div style="margin-bottom:10px;">
+          <label class="field-lbl" for="stuName">Full Name</label>
+          <input type="text" id="stuName" class="field-ctrl" placeholder="Enter your name" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-lbl" for="stuEmail">Email or Mobile</label>
+          <input type="text" id="stuEmail" class="field-ctrl" placeholder="student@example.com" required />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label class="field-lbl" for="stuPass">Password</label>
+          <input type="password" id="stuPass" class="field-ctrl" placeholder="Enter password" required />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="field-lbl" for="stuExam">Target Exam</label>
+          <select id="stuExam" class="field-ctrl">
+            <option value="SSC CGL">SSC CGL</option>
+            <option value="SSC CHSL">SSC CHSL</option>
+            <option value="SSC MTS">SSC MTS</option>
+            <option value="SSC GD">SSC GD</option>
+            <option value="SSC CPO">SSC CPO</option>
+            <option value="Defence CBT">Defence CBT (Agniveer / AFCAT / Navy / Navik)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; min-height:44px;" id="authSubmitBtn">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="data/ssc-tests.js"></script>
+  <script>
+    const SECRET_CODE = "5580";
+    const ADMIN_SESSION_KEY = "ss_admin_5580_unlocked";
+    const MOCKS_STORAGE_KEY = "ss_custom_mocks_v1";
+    const CATEGORY_COLORS = {
+      CGL: "#1D4ED8",
+      CHSL: "#0F766E",
+      MTS: "#B45309",
+      GD: "#0369A1",
+      CPO: "#BE123C",
+      DEFENCE: "#1E3A8A"
+    };
+
+    const STARTER_MOCKS = [
+      {
+        id: "ssc-cgl-starter-1",
+        category: "CGL",
+        title: "SSC CGL Tier-1 Full CBT Mock #01",
+        subtitle: "Reasoning, GK, Quant & English • Bilingual EN/HI",
+        durationMinutes: 20,
+        marksPerQuestion: 2,
+        negativeMark: 0.5,
+        isFree: true,
+        thumbnail: "",
+        accent: "#1D4ED8",
+        questions: [
+          {
+            sec: "General Intelligence & Reasoning",
+            ans: 2,
+            en: { q: "Find the missing number: 6, 12, 24, 48, ?", opts: ["72", "84", "96", "108"], exp: "Each term is multiplied by 2: 48 × 2 = 96." },
+            hi: { q: "लुप्त संख्या बताइए: 6, 12, 24, 48, ?", opts: ["72", "84", "96", "108"], exp: "प्रत्येक संख्या 2 से गुणा होती है: 48 × 2 = 96।" }
+          },
+          {
+            sec: "General Awareness",
+            ans: 1,
+            en: { q: "Which Article deals with Right to Equality before Law?", opts: ["Article 12", "Article 14", "Article 19", "Article 21"], exp: "Article 14 guarantees Right to Equality before Law." },
+            hi: { q: "विधि के समक्ष समता का अधिकार किस अनुच्छेद में है?", opts: ["अनुच्छेद 12", "अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 21"], exp: "अनुच्छेद 14 विधि के समक्ष समता देता है।" }
+          },
+          {
+            sec: "Quantitative Aptitude",
+            ans: 1,
+            en: { q: "A train running at 54 km/h crosses a pole in 12s. Length of train is:", opts: ["150 m", "180 m", "200 m", "220 m"], exp: "Speed = 15 m/s. Length = 15 × 12 = 180 m." },
+            hi: { q: "54 किमी/घंटा की चाल से चलती ट्रेन एक खंभे को 12 सेकंड में पार करती है। लंबाई है:", opts: ["150 मी", "180 मी", "200 मी", "220 मी"], exp: "चाल = 15 मी/से। लंबाई = 15 × 12 = 180 मीटर।" }
+          }
+        ]
+      },
+      {
+        id: "ssc-chsl-starter-1",
+        category: "CHSL",
+        title: "SSC CHSL (10+2) CBT Practice Mock #01",
+        subtitle: "High-Yield Exam Questions • Instant Solutions",
+        durationMinutes: 15,
+        marksPerQuestion: 2,
+        negativeMark: 0.5,
+        isFree: true,
+        thumbnail: "",
+        accent: "#0F766E",
+        questions: [
+          {
+            sec: "English Comprehension",
+            ans: 1,
+            en: { q: "Select the synonym of 'BENEVOLENT':", opts: ["Cruel", "Generous", "Harsh", "Rigid"], exp: "'Benevolent' means generous and kind." },
+            hi: { q: "'BENEVOLENT' का समानार्थी शब्द चुनें:", opts: ["Cruel", "Generous", "Harsh", "Rigid"], exp: "'Benevolent' का अर्थ दयालु या उदार (Generous) है।" }
+          },
+          {
+            sec: "General Awareness",
+            ans: 0,
+            en: { q: "Where is the headquarters of IAEA located?", opts: ["Vienna", "Geneva", "Paris", "London"], exp: "IAEA headquarters is in Vienna, Austria." },
+            hi: { q: "IAEA का मुख्यालय कहाँ स्थित है?", opts: ["वियना", "जिनेवा", "पेरिस", "लंदन"], exp: "IAEA का मुख्यालय वियना, ऑस्ट्रिया में है।" }
+          }
+        ]
+      },
+      {
+        id: "defence-cbt-starter-1",
+        category: "DEFENCE",
+        title: "Agniveer / AFCAT / Navy CBT Mock #01",
+        subtitle: "CBT-Based Defence Exam Practice • Bilingual EN/HI",
+        durationMinutes: 15,
+        marksPerQuestion: 1,
+        negativeMark: 0.25,
+        isFree: true,
+        thumbnail: "",
+        accent: "#1E3A8A",
+        questions: [
+          {
+            sec: "Defence GK & Current",
+            ans: 0,
+            en: { q: "Headquarters of the Indian Air Force is in:", opts: ["New Delhi", "Mumbai", "Chennai", "Kolkata"], exp: "Indian Air Force HQ is in New Delhi." },
+            hi: { q: "भारतीय वायु सेना का मुख्यालय कहाँ है?", opts: ["नई दिल्ली", "मुंबई", "चेन्नई", "कोलकाता"], exp: "भारतीय वायु सेना का मुख्यालय नई दिल्ली में है।" }
+          }
+        ]
+      }
+    ];
+
+    function loadAllMocks() {
+      try {
+        const raw = localStorage.getItem(MOCKS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(STARTER_MOCKS));
+    }
+
+    let ALL_MOCKS = loadAllMocks();
+    let activeCat = "ALL";
+    let searchQuery = "";
+    let uploadedThumbDataUrl = "";
+
+    function hasPass() {
+      return localStorage.getItem("ss_pass_pro") === "true";
+    }
+
+    function syncUserStatus() {
+      const name = localStorage.getItem("ss_student_name");
+      const exam = localStorage.getItem("ss_student_exam");
+      const active = hasPass();
+      document.getElementById("userStatusBox").innerHTML = `
+        <strong>${name && name !== SECRET_CODE ? name : "Guest Aspirant"}</strong>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+          ${exam ? `Target: <strong>${exam}</strong> • ` : ""}Streak: <strong>1 Day</strong> • Pass Pro: <strong>${active ? "Active ✓" : "Inactive"}</strong>
+        </div>
+      `;
+    }
+
+    function syncAdminVisibility() {
+      const unlocked = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+      const panel = document.getElementById("upload-mock-builder");
+      if (unlocked) {
+        panel.classList.add("unlocked");
+      } else {
+        panel.classList.remove("unlocked");
+      }
+    }
+
+    document.getElementById("lockAdminBtn").onclick = () => {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      syncAdminVisibility();
+    };
+
+    function saveAllMocks() {
+      localStorage.setItem(MOCKS_STORAGE_KEY, JSON.stringify(ALL_MOCKS));
+      renderMockCards();
+    }
+
+    function renderMockCards() {
+      document.getElementById("heroTotalTests").textContent = ALL_MOCKS.length;
+      const passUnlocked = hasPass();
+
+      const filtered = ALL_MOCKS.filter(m => {
+        const catMatch = activeCat === "ALL" || (activeCat === "FREE" && m.isFree) || m.category === activeCat;
+        const q = searchQuery.trim().toLowerCase();
+        const searchMatch = !q || m.title.toLowerCase().includes(q) || m.category.toLowerCase().includes(q) || m.subtitle.toLowerCase().includes(q);
+        return catMatch && searchMatch;
+      });
+
+      document.getElementById("testCountLabel").textContent = `${filtered.length} Mock Tests`;
+      const grid = document.getElementById("cardsGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); padding:28px; text-align:center;">No mock tests found in this category.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(test => {
+        const qCount = Array.isArray(test.questions) ? test.questions.length : 0;
+        const maxMarks = qCount * (test.marksPerQuestion || 2);
+        const canSolve = test.isFree || passUnlocked;
+        const thumbStyle = test.thumbnail
+          ? `background-image: url('${test.thumbnail}');`
+          : `background: linear-gradient(135deg, ${test.accent || "#1D4ED8"}18 0%, ${test.accent || "#1D4ED8"}35 100%);`;
+
+        return `
+          <article class="mock-card">
+            <div class="thumb-16x9" style="${thumbStyle}">
+              ${test.thumbnail ? "" : `<div class="thumb-grid-bg"></div>`}
+              <div class="thumb-row">
+                <span class="badge badge-dark">${test.category}</span>
+                <span class="badge ${test.isFree ? "badge-green" : "badge-amber"}">${test.isFree ? "FREE" : (passUnlocked ? "UNLOCKED" : "PASS PRO")}</span>
+              </div>
+              <div class="thumb-row">
+                <span class="attempt-pill">${qCount} Questions</span>
+                <span class="badge badge-blue">EN / HI</span>
+              </div>
+            </div>
+            <div class="mock-body">
+              <h3 class="mock-title">${test.title}</h3>
+              <p class="mock-sub">${test.subtitle || `${test.category} CBT Mock Test`}</p>
+              <div class="mock-specs">
+                <div class="spec-box"><span>Questions</span><strong>${qCount} Qs</strong></div>
+                <div class="spec-box"><span>Duration</span><strong>${test.durationMinutes} Mins</strong></div>
+                <div class="spec-box"><span>Max Marks</span><strong>${maxMarks}</strong></div>
+              </div>
+              <div class="mock-actions">
+                ${canSolve
+                  ? `<a href="test.html?mockId=${encodeURIComponent(test.id)}" class="btn btn-primary">Solve Mock Test →</a>`
+                  : `<a href="#plans-section" class="btn btn-outline">Unlock with Pass Pro</a>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".f-tab").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      document.querySelectorAll(".exam-box").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      document.querySelectorAll(".b-btn[data-bnav]").forEach(b => b.classList.toggle("active", b.dataset.bnav === cat));
+      renderMockCards();
+    }
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      if (e.target.classList.contains("f-tab")) setCategory(e.target.dataset.cat);
+    });
+
+    document.querySelectorAll(".exam-box").forEach(box => {
+      box.addEventListener("click", () => {
+        setCategory(box.dataset.cat);
+        document.getElementById("tests-section").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".b-btn[data-bnav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setCategory(btn.dataset.bnav);
+        document.getElementById("tests-section").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMockCards();
+    });
+
+    const previewBox = document.getElementById("thumbPreviewBox");
+    function updatePreview(src) {
+      if (src) {
+        previewBox.innerHTML = `<img src="${src}" alt="Thumbnail Preview" />`;
+      } else {
+        previewBox.textContent = "No custom image selected (Auto 16:9 banner active)";
+      }
+    }
+
+    document.getElementById("mThumbFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) { uploadedThumbDataUrl = ""; updatePreview(""); return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedThumbDataUrl = ev.target.result;
+        updatePreview(uploadedThumbDataUrl);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("mThumbUrl").addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      if (url) {
+        uploadedThumbDataUrl = url;
+        updatePreview(url);
+      }
+    });
+
+    document.getElementById("createMockForm").onsubmit = (e) => {
+      e.preventDefault();
+      if (sessionStorage.getItem(ADMIN_SESSION_KEY) !== "true") return;
+
+      let parsedQuestions = [];
+      try {
+        parsedQuestions = JSON.parse(document.getElementById("mQuestionsJson").value.trim());
+        if (!Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
+          alert("Please provide at least 1 question in JSON array format.");
+          return;
+        }
+      } catch (err) {
+        alert("Questions JSON format sahi nahi hai.");
+        return;
+      }
+
+      const category = document.getElementById("mCategory").value;
+      const title = document.getElementById("mTitle").value.trim();
+      const isFree = document.getElementById("mAccess").value === "free";
+      const durationMinutes = Number(document.getElementById("mDuration").value) || 20;
+      const marksPerQuestion = Number(document.getElementById("mMarksPerQ").value) || 2;
+      const negativeMark = Number(document.getElementById("mNegMark").value) || 0.5;
+      const urlInput = document.getElementById("mThumbUrl").value.trim();
+      const thumbnail = uploadedThumbDataUrl || urlInput || "";
+
+      const newMock = {
+        id: "mock-" + Date.now(),
+        category,
+        title,
+        subtitle: `${category} CBT Mock Test • ${parsedQuestions.length} Questions`,
+        durationMinutes,
+        marksPerQuestion,
+        negativeMark,
+        isFree,
+        thumbnail,
+        accent: CATEGORY_COLORS[category] || "#1D4ED8",
+        questions: parsedQuestions
+      };
+
+      ALL_MOCKS.unshift(newMock);
+      saveAllMocks();
+      setCategory(category);
+      document.getElementById("tests-section").scrollIntoView({ behavior: "smooth" });
+
+      document.getElementById("mTitle").value = "";
+      document.getElementById("mThumbFile").value = "";
+      document.getElementById("mThumbUrl").value = "";
+      uploadedThumbDataUrl = "";
+      updatePreview("");
+      alert(`"${title}" category "${category}" mein upload ho gaya hai!`);
+    };
+
+    document.getElementById("resetMocksBtn").onclick = () => {
+      localStorage.removeItem(MOCKS_STORAGE_KEY);
+      ALL_MOCKS = JSON.parse(JSON.stringify(STARTER_MOCKS));
+      setCategory("ALL");
+      alert("Default mock tests restored.");
+    };
+
+    document.querySelectorAll(".plan-buy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem("ss_pass_pro", "true");
+        syncUserStatus();
+        renderMockCards();
+        alert("Siksha Sangam Pass Pro activated! All mock tests are now unlocked.");
+      });
+    });
+
+    const backdrop = document.getElementById("drawerBackdrop");
+    const drawer = document.getElementById("sideDrawer");
+    const openDrawer = () => { backdrop.classList.add("open"); drawer.classList.add("open"); };
+    const closeDrawer = () => { backdrop.classList.remove("open"); drawer.classList.remove("open"); };
+    document.getElementById("openDrawerBtn").onclick = openDrawer;
+    document.getElementById("bottomMenuBtn").onclick = openDrawer;
+    document.getElementById("closeDrawerBtn").onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    const authModal = document.getElementById("authModal");
+    document.getElementById("openAuthModalBtn").onclick = () => {
+      closeDrawer();
+      authModal.classList.add("open");
+    };
+    document.getElementById("closeAuthBtn").onclick = () => authModal.classList.remove("open");
+    authModal.onclick = (e) => { if (e.target === authModal) authModal.classList.remove("open"); };
+
+    document.getElementById("tabLoginBtn").onclick = () => {
+      document.getElementById("tabLoginBtn").classList.add("active");
+      document.getElementById("tabSignupBtn").classList.remove("active");
+      document.getElementById("authSubmitBtn").textContent = "Login";
+    };
+
+    document.getElementById("tabSignupBtn").onclick = () => {
+      document.getElementById("tabSignupBtn").classList.add("active");
+      document.getElementById("tabLoginBtn").classList.remove("active");
+      document.getElementById("authSubmitBtn").textContent = "Create Account";
+    };
+
+    document.getElementById("authForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("stuName").value.trim();
+      const email = document.getElementById("stuEmail").value.trim();
+      const pass = document.getElementById("stuPass").value.trim();
+      const exam = document.getElementById("stuExam").value;
+
+      localStorage.setItem("ss_student_name", name);
+      localStorage.setItem("ss_student_exam", exam);
+      syncUserStatus();
+
+      document.getElementById("stuPass").value = "";
+      authModal.classList.remove("open");
+
+      if (name === SECRET_CODE && email === SECRET_CODE && pass === SECRET_CODE) {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+        syncAdminVisibility();
+        document.getElementById("upload-mock-builder").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    syncUserStatus();
+    syncAdminVisibility();
+    renderMockCards();
+  </script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siksha Sangam — CBT Exam &amp; Result</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    .cbt-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .cbt-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+    .brand-mini img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-mini strong {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+    @media (min-width: 768px) {
+      .brand-mini strong {
+        font-size: 17px;
+        max-width: 380px;
+      }
+    }
+    .cbt-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .lang-box {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .lang-btn.active {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+    .exam-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 18px 0 40px;
+    }
+    @media (min-width: 900px) {
+      .exam-wrap {
+        grid-template-columns: 1fr 290px;
+      }
+    }
+    .box-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+    .opt-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      font-weight: 700;
+    }
+    .opt-tag {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .opt-btn.active .opt-tag {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+    .cbt-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cbt-actions .btn {
+      flex: 1 1 auto;
+    }
+    .pal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pal-btn {
+      height: 36px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      cursor: pointer;
+    }
+    .pal-btn.cur {
+      outline: 2px solid var(--text-primary);
+    }
+    .pal-btn.ans {
+      background: #15803D;
+      color: #FFFFFF;
+      border-color: #15803D;
+    }
+    .pal-btn.rev {
+      background: #EDE9FE;
+      color: #5B21B6;
+      border-color: #A78BFA;
+    }
+    .result-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin: 20px 0 40px;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    @media (min-width: 768px) {
+      .score-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .score-cell {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+    .score-cell span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .score-cell strong {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .sol-item {
+      border: 1px solid var(--border);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-page);
+    }
+    .sol-ans {
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="cbt-top">
+    <div class="container cbt-top-inner">
+      <a href="index.html" class="brand-mini">
+        <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" />
+        <strong id="examHeading">Siksha Sangam CBT Test</strong>
+      </a>
+      <div class="cbt-right">
+        <div class="lang-box">
+          <button class="lang-btn active" id="enBtn">EN</button>
+          <button class="lang-btn" id="hiBtn">HI</button>
+        </div>
+        <div class="timer-pill" id="timerPill">15:00</div>
+        <a href="index.html" class="btn btn-outline" style="padding: 8px 10px; font-size: 12px;">Home</a>
+        <button class="btn btn-primary" id="submitBtn" style="padding: 8px 12px; font-size: 13px;">Submit Test</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="examScreen">
+    <div class="exam-wrap">
+      <section class="box-card">
+        <div class="q-head">
+          <span id="qCounter">Question 1 of 6</span>
+          <span class="badge badge-blue" id="qSecTag">Reasoning</span>
+        </div>
+        <div class="q-text" id="qPrompt"></div>
+        <div class="opt-list" id="qOptions"></div>
+        <div class="cbt-actions">
+          <button class="btn btn-outline" id="clearBtn">Clear</button>
+          <button class="btn btn-outline" id="reviewBtn">Mark for Review</button>
+          <button class="btn btn-primary" id="nextBtn">Save &amp; Next →</button>
+        </div>
+      </section>
+
+      <aside class="box-card" style="height: fit-content;">
+        <strong style="font-size: 14px; font-weight: 800;">Question Palette</strong>
+        <div class="pal-grid" id="palGrid"></div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="container result-box" id="resultScreen" style="display: none;">
+    <span class="badge badge-green">TEST SUBMITTED</span>
+    <h1 style="font-size: 22px; font-weight: 800; margin-top: 8px;">Your CBT Result &amp; Solutions</h1>
+    <div class="score-grid" id="scoreGrid"></div>
+    <h2 style="font-size: 17px; font-weight: 800; margin-bottom: 10px;">Solutions</h2>
+    <div id="solContainer"></div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+      <button class="btn btn-outline" onclick="location.reload()">Attempt Again</button>
+    </div>
+  </section>
+
+  <script>
+    const BANK = [
+      {
+        sec: "Reasoning",
+        ans: 2,
+        en: { q: "Find the next number: 5, 10, 20, 40, ?", opts: ["60", "70", "80", "90"], exp: "Each number is multiplied by 2: 40 × 2 = 80." },
+        hi: { q: "अगली संख्या बताइए: 5, 10, 20, 40, ?", opts: ["60", "70", "80", "90"], exp: "हर संख्या को 2 से गुणा किया गया है: 40 × 2 = 80।" }
+      },
+      {
+        sec: "General Awareness",
+        ans: 1,
+        en: { q: "Which Article of the Indian Constitution is for Right to Equality?", opts: ["Article 12", "Article 14", "Article 19", "Article 21"], exp: "Article 14 guarantees Right to Equality before law." },
+        hi: { q: "भारतीय संविधान का कौन-सा अनुच्छेद समता के अधिकार से जुड़ा है?", opts: ["अनुच्छेद 12", "अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 21"], exp: "अनुच्छेद 14 विधि के समक्ष समता का अधिकार देता है।" }
+      },
+      {
+        sec: "Quantitative Aptitude",
+        ans: 1,
+        en: { q: "A train running at 54 km/h crosses a pole in 12 seconds. Length of train is:", opts: ["150 m", "180 m", "200 m", "216 m"], exp: "Speed = 54 × (5/18) = 15 m/s. Length = 15 × 12 = 180 m." },
+        hi: { q: "54 किमी/घंटा की चाल से चलती ट्रेन एक खंभे को 12 सेकंड में पार करती है। ट्रेन की लंबाई है:", opts: ["150 मी", "180 मी", "200 मी", "216 मी"], exp: "चाल = 15 मी/से। लंबाई = 15 × 12 = 180 मीटर।" }
+      },
+      {
+        sec: "English",
+        ans: 1,
+        en: { q: "Choose the correct synonym of 'BRIEF':", opts: ["Long", "Short", "Heavy", "Slow"], exp: "'Brief' means short or concise." },
+        hi: { q: "'BRIEF' का सही समानार्थी शब्द चुनें:", opts: ["Long", "Short", "Heavy", "Slow"], exp: "'Brief' का अर्थ संक्षिप्त या छोटा (Short) होता है।" }
+      },
+      {
+        sec: "Defence CBT",
+        ans: 0,
+        en: { q: "Where is the headquarters of the Indian Air Force located?", opts: ["New Delhi", "Bengaluru", "Pune", "Hyderabad"], exp: "Indian Air Force headquarters is in New Delhi." },
+        hi: { q: "भारतीय वायु सेना का मुख्यालय कहाँ स्थित है?", opts: ["नई दिल्ली", "बेंगलुरु", "पुणे", "हैदराबाद"], exp: "भारतीय वायु सेना का मुख्यालय नई दिल्ली में स्थित है।" }
+      },
+      {
+        sec: "Reasoning",
+        ans: 0,
+        en: { q: "If CAT = DBU, then DOG = ?", opts: ["EPH", "EOH", "FPH", "EOG"], exp: "Each letter moves +1 forward: D→E, O→P, G→H." },
+        hi: { q: "यदि CAT = DBU, तो DOG = ?", opts: ["EPH", "EOH", "FPH", "EOG"], exp: "प्रत्येक अक्षर +1 आगे बढ़ता है: D→E, O→P, G→H।" }
+      }
+    ];
+
+    let idx = 0;
+    let lang = "en";
+    let secsLeft = 15 * 60;
+    const picked = Array(BANK.length).fill(null);
+    const marked = Array(BANK.length).fill(false);
+
+    function renderQ() {
+      const item = BANK[idx];
+      const txt = item[lang];
+      const labels = ["A", "B", "C", "D"];
+
+      document.getElementById("qCounter").textContent = `Question ${idx + 1} of ${BANK.length}`;
+      document.getElementById("qSecTag").textContent = item.sec;
+      document.getElementById("qPrompt").textContent = txt.q;
+
+      const optsEl = document.getElementById("qOptions");
+      optsEl.innerHTML = txt.opts.map((o, i) => `
+        <button class="opt-btn ${picked[idx] === i ? "active" : ""}" onclick="chooseOpt(${i})">
+          <span class="opt-tag">${labels[i]}</span>
+          <span>${o}</span>
+        </button>
+      `).join("");
+
+      const palEl = document.getElementById("palGrid");
+      palEl.innerHTML = BANK.map((_, i) => {
+        let cls = "pal-btn";
+        if (i === idx) cls += " cur";
+        if (marked[i]) cls += " rev";
+        else if (picked[i] !== null) cls += " ans";
+        return `<button class="${cls}" onclick="jumpQ(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    window.chooseOpt = (oIdx) => { picked[idx] = oIdx; renderQ(); };
+    window.jumpQ = (qIdx) => { idx = qIdx; renderQ(); };
+
+    document.getElementById("clearBtn").onclick = () => { picked[idx] = null; marked[idx] = false; renderQ(); };
+    document.getElementById("reviewBtn").onclick = () => { marked[idx] = true; idx = (idx + 1) % BANK.length; renderQ(); };
+    document.getElementById("nextBtn").onclick = () => { idx = (idx + 1) % BANK.length; renderQ(); };
+
+    document.getElementById("enBtn").onclick = () => {
+      lang = "en";
+      document.getElementById("enBtn").classList.add("active");
+      document.getElementById("hiBtn").classList.remove("active");
+      renderQ();
+    };
+    document.getElementById("hiBtn").onclick = () => {
+      lang = "hi";
+      document.getElementById("hiBtn").classList.add("active");
+      document.getElementById("enBtn").classList.remove("active");
+      renderQ();
+    };
+
+    function finishTest() {
+      let right = 0, wrong = 0, skip = 0;
+      BANK.forEach((q, i) => {
+        if (picked[i] === null) skip++;
+        else if (picked[i] === q.ans) right++;
+        else wrong++;
+      });
+      const netScore = (right * 2 - wrong * 0.5).toFixed(2);
+      const acc = (right + wrong) > 0 ? ((right / (right + wrong)) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("examScreen").style.display = "none";
+      document.getElementById("resultScreen").style.display = "block";
+      document.getElementById("scoreGrid").innerHTML = `
+        <div class="score-cell"><span>Net Score</span><strong>${netScore}</strong></div>
+        <div class="score-cell"><span>Accuracy</span><strong>${acc}%</strong></div>
+        <div class="score-cell"><span>Correct</span><strong>${right}</strong></div>
+        <div class="score-cell"><span>Wrong / Skip</span><strong>${wrong} / ${skip}</strong></div>
+      `;
+
+      const labels = ["A", "B", "C", "D"];
+      document.getElementById("solContainer").innerHTML = BANK.map((q, i) => {
+        const d = q[lang];
+        const uText = picked[i] === null ? "Not Answered" : `${labels[picked[i]]}. ${d.opts[picked[i]]}`;
+        const cText = `${labels[q.ans]}. ${d.opts[q.ans]}`;
+        return `
+          <div class="sol-item">
+            <strong>Q${i + 1} (${q.sec}): ${d.q}</strong>
+            <div style="font-size:13px; margin-top:6px;">Your Answer: <strong>${uText}</strong> • Correct: <strong>${cText}</strong></div>
+            <div class="sol-ans">Explanation: ${d.exp}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("submitBtn").onclick = finishTest;
+
+    setInterval(() => {
+      if (secsLeft <= 0) { finishTest(); return; }
+      secsLeft--;
+      const m = String(Math.floor(secsLeft / 60)).padStart(2, "0");
+      const s = String(secsLeft % 60).padStart(2, "0");
+      document.getElementById("timerPill").textContent = `${m}:${s}`;
+    }, 1000);
+
+    renderQ();
+  </script>
+</body>
+</html>
