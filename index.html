@@ -484,19 +484,45 @@
     .spec-box strong { font-size: 12px; font-weight: 800; line-height: 1.25; }
     .mock-actions .btn { width: 100%; }
 
-    .cbt-runner {
+    /* Dedicated Full-Screen CBT Test Screen */
+    .cbt-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg-page);
+      overflow-y: auto;
       display: none;
-      background: var(--bg-surface);
-      border: 2px solid var(--brand);
-      padding: 18px;
-      margin-bottom: 28px;
+      flex-direction: column;
     }
-    .cbt-runner.active { display: block; }
+    .cbt-screen.active { display: flex; }
+
+    .cbt-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-bottom: 1px solid #1E293B;
+      padding: 12px 16px;
+    }
+
+    .cbt-container {
+      width: 100%;
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    .cbt-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+    }
 
     .opt-btn {
       width: 100%;
       text-align: left;
-      padding: 11px 14px;
+      padding: 12px 14px;
       margin-top: 8px;
       font-family: inherit;
       font-size: 14px;
@@ -804,23 +830,6 @@
 
     <div class="cards-grid" id="cardsGrid"></div>
 
-    <section class="cbt-runner" id="cbtRunner">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
-        <div>
-          <span class="badge badge-blue" id="cbtCatBadge">CBT TEST</span>
-          <h3 id="cbtTitle" style="font-size:18px; font-weight:800; margin-top:4px;">Mock Test</h3>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button class="btn btn-outline" id="toggleLangBtn" style="padding:6px 10px; font-size:12px;">EN / HI</button>
-          <span class="badge badge-dark" id="cbtTimer" style="font-size:13px; padding:6px 10px;">15:00</span>
-          <button class="btn btn-outline" id="closeCbtBtn" style="padding:6px 10px; font-size:12px;">Exit</button>
-        </div>
-      </div>
-
-      <div id="cbtQuestionBody" style="margin-top:14px;"></div>
-      <div id="cbtResultBody" style="display:none; margin-top:14px;"></div>
-    </section>
-
     <section class="plans-section" id="plans-section">
       <div class="section-head">
         <h2>Siksha Sangam Pass Pro Pricing</h2>
@@ -969,6 +978,33 @@
       </form>
     </section>
   </main>
+
+  <!-- Dedicated Full-Screen CBT Test Screen -->
+  <section class="cbt-screen" id="cbtScreen" aria-label="Full Screen CBT Test">
+    <div class="cbt-topbar">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" style="width:28px; height:28px; object-fit:contain;" />
+          <div>
+            <span class="badge badge-blue" id="cbtCatBadge">CBT TEST</span>
+            <span id="cbtTitle" style="font-size:15px; font-weight:800; margin-left:8px; color:#FFFFFF;">Mock Test</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-ghost-light" id="toggleLangBtn" style="padding:6px 10px; font-size:12px;">EN / HI</button>
+          <span class="badge badge-amber" id="cbtTimer" style="font-size:13px; padding:6px 10px;">15:00</span>
+          <button class="btn btn-outline" id="closeCbtBtn" style="padding:6px 10px; font-size:12px;">Exit Test</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cbt-container">
+      <div class="cbt-box">
+        <div id="cbtQuestionBody"></div>
+        <div id="cbtResultBody" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
@@ -1280,8 +1316,11 @@
       qLang = "en";
       answers = Array(found.questions.length).fill(null);
 
-      const runner = document.getElementById("cbtRunner");
-      runner.classList.add("active");
+      const screen = document.getElementById("cbtScreen");
+      screen.classList.add("active");
+      screen.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+
       document.getElementById("cbtCatBadge").textContent = found.category;
       document.getElementById("cbtTitle").textContent = found.title;
       document.getElementById("cbtResultBody").style.display = "none";
@@ -1300,7 +1339,6 @@
       timerInterval = setInterval(updateTimer, 1000);
 
       renderCbtQuestion();
-      runner.scrollIntoView({ behavior: "smooth" });
     };
 
     function renderCbtQuestion() {
@@ -1308,13 +1346,13 @@
       const txt = qObj[qLang] || qObj.en;
       document.getElementById("cbtQuestionBody").innerHTML = `
         <div style="font-size:13px; font-weight:700; color:var(--text-secondary);">Question ${qIdx + 1} of ${activeMock.questions.length} • ${qObj.sec || "General"}</div>
-        <div style="font-size:17px; font-weight:800; margin-top:6px;">${txt.q}</div>
+        <div style="font-size:18px; font-weight:800; margin-top:8px;">${txt.q}</div>
         <div>
           ${txt.opts.map((opt, i) => `
             <button type="button" class="opt-btn ${answers[qIdx] === i ? "selected" : ""}" onclick="pickCbtAns(${i})">${String.fromCharCode(65 + i)}. ${opt}</button>
           `).join("")}
         </div>
-        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" onclick="moveCbtQ(-1)" ${qIdx === 0 ? "disabled" : ""}>← Prev</button>
           <button type="button" class="btn btn-outline" onclick="moveCbtQ(1)" ${qIdx === activeMock.questions.length - 1 ? "disabled" : ""}>Next →</button>
           <button type="button" class="btn btn-primary" onclick="submitLiveMock()">Submit Test</button>
@@ -1333,7 +1371,8 @@
 
     document.getElementById("closeCbtBtn").onclick = () => {
       clearInterval(timerInterval);
-      document.getElementById("cbtRunner").classList.remove("active");
+      document.getElementById("cbtScreen").classList.remove("active");
+      document.body.style.overflow = "";
     };
 
     window.submitLiveMock = function() {
@@ -1353,11 +1392,11 @@
       const resBox = document.getElementById("cbtResultBody");
       resBox.style.display = "block";
       resBox.innerHTML = `
-        <div style="font-size:18px; font-weight:800;">Score: ${score} • Correct: ${right} • Wrong: ${wrong} • Skipped: ${skip}</div>
-        <div style="margin-top:12px;">
+        <div style="font-size:19px; font-weight:800;">Score: ${score} • Correct: ${right} • Wrong: ${wrong} • Skipped: ${skip}</div>
+        <div style="margin-top:14px;">
           ${activeMock.questions.map((q, i) => {
             const d = q[qLang] || q.en;
-            return `<div style="border:1px solid var(--border); padding:10px; margin-bottom:8px; background:var(--bg-page);">
+            return `<div style="border:1px solid var(--border); padding:12px; margin-bottom:10px; background:var(--bg-page);">
               <strong>Q${i + 1}: ${d.q}</strong>
               <div style="font-size:13px; margin-top:4px;">Correct: <strong>${String.fromCharCode(65 + q.ans)}. ${d.opts[q.ans]}</strong></div>
               <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Explanation: ${d.exp}</div>
