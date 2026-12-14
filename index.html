@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siksha Sangam — SSC &amp; Defence CBT Mock Test Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #F8FAFC;
@@ -17,6 +20,8 @@
       --brand: #2563EB;
       --brand-dark: #1D4ED8;
       --brand-soft: #EFF6FF;
+      --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", sans-serif;
+      --font-body: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -29,43 +34,59 @@
     html, body {
       max-width: 100%;
       overflow-x: hidden;
-      font-family: "Inter", "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.55;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.6;
       background: var(--bg-page);
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-name, .plan-price, .kpi-cell strong {
+      font-family: var(--font-display);
     }
 
     h1 {
-      font-size: 28px;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
       font-weight: 800;
     }
 
     @media (min-width: 768px) {
-      h1 { font-size: 38px; }
+      h1 { font-size: 42px; }
     }
 
     h2 {
-      font-size: 19px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
       font-weight: 800;
       color: var(--text-primary);
     }
 
     h3 {
-      font-size: 15px;
+      font-size: 15.5px;
       line-height: 1.35;
-      font-weight: 800;
+      letter-spacing: -0.01em;
+      font-weight: 700;
       color: var(--text-primary);
     }
 
     p {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
 
     .container {
@@ -99,10 +120,10 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 16px;
-      font-family: inherit;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.2;
+      letter-spacing: -0.005em;
       text-decoration: none;
       border: 1px solid var(--border-strong);
       cursor: pointer;
@@ -142,11 +163,11 @@
       display: inline-flex;
       align-items: center;
       padding: 3px 8px;
-      font-size: 10px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 700;
       line-height: 1.2;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       border: 1px solid transparent;
     }
 
@@ -190,17 +211,18 @@
 
     .brand-name {
       display: block;
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
     .brand-sub {
       display: block;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--brand);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-top: 2px;
     }
@@ -229,7 +251,7 @@
       background: linear-gradient(135deg, #090D16 0%, #111C35 60%, #172554 100%);
       color: #FFFFFF;
       border-bottom: 1px solid #1E293B;
-      padding: 24px 0 28px;
+      padding: 26px 0 30px;
     }
 
     .hero-grid {
@@ -239,7 +261,7 @@
     }
 
     @media (min-width: 960px) {
-      .hero-dark { padding: 38px 0; }
+      .hero-dark { padding: 40px 0; }
       .hero-grid { grid-template-columns: 1.35fr 0.85fr; gap: 32px; }
     }
 
@@ -248,12 +270,13 @@
       align-items: center;
       gap: 7px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #93C5FD;
       background: rgba(37, 99, 235, 0.24);
       border: 1px solid rgba(147, 197, 253, 0.35);
-      padding: 5px 9px;
+      padding: 5px 10px;
       margin-bottom: 12px;
     }
 
@@ -268,7 +291,7 @@
 
     .hero-dark p {
       color: #CBD5E1;
-      margin: 10px 0 18px;
+      margin: 12px 0 20px;
     }
 
     .hero-cta-row {
@@ -298,10 +321,16 @@
       padding: 10px 12px;
     }
 
-    .kpi-cell strong { display: block; font-size: 17px; font-weight: 800; color: #FFFFFF; }
-    .kpi-cell span { font-size: 11px; color: #94A3B8; }
+    .kpi-cell strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .kpi-cell span { font-size: 11.5px; color: #94A3B8; }
 
-    .section-block { padding: 22px 0 8px; }
+    .section-block { padding: 24px 0 8px; }
 
     .section-head {
       display: flex;
@@ -312,7 +341,7 @@
       flex-wrap: wrap;
     }
 
-    .section-head span { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .section-head span { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 
     .exam-strip {
       display: grid;
@@ -339,8 +368,8 @@
       background: var(--brand-soft);
     }
 
-    .exam-box strong { font-size: 14px; font-weight: 800; line-height: 1.25; }
-    .exam-box span { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+    .exam-box strong { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .exam-box span { font-size: 11.5px; color: var(--text-secondary); line-height: 1.3; }
 
     .filter-toolbar {
       display: flex;
@@ -363,10 +392,10 @@
     .f-tab {
       white-space: nowrap;
       padding: 8px 12px;
-      font-family: inherit;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.2;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       background: var(--bg-surface);
       color: var(--text-secondary);
@@ -387,7 +416,6 @@
       width: 100%;
       height: 40px;
       padding: 0 12px 0 38px;
-      font-family: inherit;
       font-size: 14px;
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -468,7 +496,7 @@
 
     .mock-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
     .mock-title { margin-bottom: 4px; }
-    .mock-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+    .mock-sub { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
 
     .mock-specs {
       display: grid;
@@ -480,11 +508,10 @@
       margin-bottom: 12px;
     }
 
-    .spec-box span { display: block; font-size: 10px; color: var(--text-muted); line-height: 1.25; }
-    .spec-box strong { font-size: 12px; font-weight: 800; line-height: 1.25; }
+    .spec-box span { display: block; font-size: 10.5px; color: var(--text-muted); line-height: 1.25; }
+    .spec-box strong { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
     .mock-actions .btn { width: 100%; }
 
-    /* Dedicated Full-Screen CBT Test Screen */
     .cbt-screen {
       position: fixed;
       inset: 0;
@@ -524,8 +551,8 @@
       text-align: left;
       padding: 12px 14px;
       margin-top: 8px;
-      font-family: inherit;
-      font-size: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
       background: var(--bg-page);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
@@ -552,14 +579,15 @@
     .plan-card.featured { border: 2px solid var(--brand); }
     .plan-head { display: flex; align-items: center; justify-content: space-between; }
     .plan-logo { width: 28px; height: 28px; object-fit: contain; }
-    .plan-price { font-size: 25px; font-weight: 800; line-height: 1.2; }
-    .plan-price small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .plan-price { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+    .plan-price small { font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--text-muted); }
     .plan-features {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
       color: var(--text-secondary);
       border-top: 1px solid var(--border);
       padding-top: 10px;
@@ -586,7 +614,6 @@
       width: 100%;
       height: 40px;
       padding: 0 10px;
-      font-family: inherit;
       font-size: 14px;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
@@ -596,8 +623,8 @@
       width: 100%;
       min-height: 130px;
       padding: 10px 12px;
-      font-family: inherit;
       font-size: 13px;
+      line-height: 1.5;
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -682,9 +709,8 @@
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-strong); margin-bottom: 14px; }
     .auth-tab-btn {
       padding: 9px;
-      font-family: inherit;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       border: none;
       background: var(--bg-page);
       color: var(--text-secondary);
@@ -715,9 +741,8 @@
       background: none;
       border: none;
       border-right: 1px solid var(--border);
-      font-family: inherit;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.2;
       color: var(--text-secondary);
       text-decoration: none;
@@ -730,7 +755,7 @@
       background: var(--bg-dark);
       color: #CBD5E1;
       padding: 22px 0 80px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     @media (min-width: 768px) { .footer { padding-bottom: 24px; font-size: 13px; } }
   </style>
@@ -770,11 +795,11 @@
       </div>
 
       <aside class="hero-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #1E293B; font-size:12px; font-weight:800;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #1E293B; font-size:12px; font-weight:700; letter-spacing:0.04em;">
           <span>MOCK TEST HUB</span>
           <span class="badge badge-green">Live CBT</span>
         </div>
-        <div class="kpi-grid">
+        <div class="kpi-grid tabular">
           <div class="kpi-cell"><strong id="heroTotalTests">0</strong><span>Mock Tests</span></div>
           <div class="kpi-cell"><strong>EN / HI</strong><span>Bilingual Mode</span></div>
           <div class="kpi-cell"><strong>6 Tracks</strong><span>SSC &amp; Defence</span></div>
@@ -802,7 +827,7 @@
   <main class="container section-block" id="tests-section">
     <div class="section-head">
       <h2>Mock Test Section</h2>
-      <span id="testCountLabel">0 Tests</span>
+      <span id="testCountLabel" class="tabular">0 Tests</span>
     </div>
 
     <div class="filter-toolbar">
@@ -843,7 +868,7 @@
             <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
           </div>
           <h3>Pass Pro Monthly</h3>
-          <div class="plan-price">₹99 <small>/ 30 days</small></div>
+          <div class="plan-price tabular">₹99 <small>/ 30 days</small></div>
           <ul class="plan-features">
             <li>✓ All SSC &amp; CBT Defence Mock Tests</li>
             <li>✓ Bilingual English &amp; Hindi Toggle</li>
@@ -858,7 +883,7 @@
             <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
           </div>
           <h3>Pass Pro Annual</h3>
-          <div class="plan-price">₹199 <small>/ 1 year</small></div>
+          <div class="plan-price tabular">₹199 <small>/ 1 year</small></div>
           <ul class="plan-features">
             <li>✓ Unlimited Mocks across SSC &amp; Defence CBT</li>
             <li>✓ SSC CGL, CHSL, MTS, GD, CPO &amp; Agniveer</li>
@@ -873,7 +898,7 @@
             <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" class="plan-logo" />
           </div>
           <h3>Pass Pro 2-Year</h3>
-          <div class="plan-price">₹349 <small>/ 2 years</small></div>
+          <div class="plan-price tabular">₹349 <small>/ 2 years</small></div>
           <ul class="plan-features">
             <li>✓ Everything in Annual Pass Pro</li>
             <li>✓ Multi-Exam Complete Test Access</li>
@@ -979,7 +1004,6 @@
     </section>
   </main>
 
-  <!-- Dedicated Full-Screen CBT Test Screen -->
   <section class="cbt-screen" id="cbtScreen" aria-label="Full Screen CBT Test">
     <div class="cbt-topbar">
       <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -987,12 +1011,12 @@
           <img src="https://res.cloudinary.com/mqre1o3i/image/upload/f_auto,q_auto/WhatsApp_Image_2026-12-07_at_1.41.28_AM_1" alt="Siksha Sangam" style="width:28px; height:28px; object-fit:contain;" />
           <div>
             <span class="badge badge-blue" id="cbtCatBadge">CBT TEST</span>
-            <span id="cbtTitle" style="font-size:15px; font-weight:800; margin-left:8px; color:#FFFFFF;">Mock Test</span>
+            <span id="cbtTitle" style="font-size:15px; font-weight:700; margin-left:8px; color:#FFFFFF;">Mock Test</span>
           </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <button class="btn btn-ghost-light" id="toggleLangBtn" style="padding:6px 10px; font-size:12px;">EN / HI</button>
-          <span class="badge badge-amber" id="cbtTimer" style="font-size:13px; padding:6px 10px;">15:00</span>
+          <span class="badge badge-amber tabular" id="cbtTimer" style="font-size:13px; padding:6px 10px;">15:00</span>
           <button class="btn btn-outline" id="closeCbtBtn" style="padding:6px 10px; font-size:12px;">Exit Test</button>
         </div>
       </div>
@@ -1278,14 +1302,14 @@
                 <span class="badge ${test.isFree ? "badge-green" : "badge-amber"}">${test.isFree ? "FREE" : (passUnlocked ? "UNLOCKED" : "PASS PRO")}</span>
               </div>
               <div class="thumb-row">
-                <span class="attempt-pill">${qCount} Questions</span>
+                <span class="attempt-pill tabular">${qCount} Questions</span>
                 <span class="badge badge-blue">EN / HI</span>
               </div>
             </div>
             <div class="mock-body">
               <h3 class="mock-title">${test.title}</h3>
               <p class="mock-sub">${test.subtitle || `${test.category} CBT Mock Test`}</p>
-              <div class="mock-specs">
+              <div class="mock-specs tabular">
                 <div class="spec-box"><span>Questions</span><strong>${qCount} Qs</strong></div>
                 <div class="spec-box"><span>Duration</span><strong>${test.durationMinutes} Mins</strong></div>
                 <div class="spec-box"><span>Max Marks</span><strong>${maxMarks}</strong></div>
@@ -1345,11 +1369,11 @@
       const qObj = activeMock.questions[qIdx];
       const txt = qObj[qLang] || qObj.en;
       document.getElementById("cbtQuestionBody").innerHTML = `
-        <div style="font-size:13px; font-weight:700; color:var(--text-secondary);">Question ${qIdx + 1} of ${activeMock.questions.length} • ${qObj.sec || "General"}</div>
-        <div style="font-size:18px; font-weight:800; margin-top:8px;">${txt.q}</div>
+        <div class="tabular" style="font-size:12.5px; font-weight:700; color:var(--text-secondary);">Question ${qIdx + 1} of ${activeMock.questions.length} • ${qObj.sec || "General"}</div>
+        <div style="font-family:var(--font-display); font-size:18.5px; font-weight:700; line-height:1.4; margin-top:8px;">${txt.q}</div>
         <div>
           ${txt.opts.map((opt, i) => `
-            <button type="button" class="opt-btn ${answers[qIdx] === i ? "selected" : ""}" onclick="pickCbtAns(${i})">${String.fromCharCode(65 + i)}. ${opt}</button>
+            <button type="button" class="opt-btn ${answers[qIdx] === i ? "selected" : ""}" onclick="pickCbtAns(${i})"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</button>
           `).join("")}
         </div>
         <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
@@ -1392,14 +1416,14 @@
       const resBox = document.getElementById("cbtResultBody");
       resBox.style.display = "block";
       resBox.innerHTML = `
-        <div style="font-size:19px; font-weight:800;">Score: ${score} • Correct: ${right} • Wrong: ${wrong} • Skipped: ${skip}</div>
+        <div class="tabular" style="font-family:var(--font-display); font-size:19px; font-weight:800;">Score: ${score} • Correct: ${right} • Wrong: ${wrong} • Skipped: ${skip}</div>
         <div style="margin-top:14px;">
           ${activeMock.questions.map((q, i) => {
             const d = q[qLang] || q.en;
             return `<div style="border:1px solid var(--border); padding:12px; margin-bottom:10px; background:var(--bg-page);">
               <strong>Q${i + 1}: ${d.q}</strong>
-              <div style="font-size:13px; margin-top:4px;">Correct: <strong>${String.fromCharCode(65 + q.ans)}. ${d.opts[q.ans]}</strong></div>
-              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Explanation: ${d.exp}</div>
+              <div style="font-size:13.5px; margin-top:4px;">Correct: <strong>${String.fromCharCode(65 + q.ans)}. ${d.opts[q.ans]}</strong></div>
+              <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Explanation: ${d.exp}</div>
             </div>`;
           }).join("")}
         </div>
